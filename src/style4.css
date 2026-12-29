@@ -1,0 +1,63 @@
+/* ============ v3: framing, asymmetric bands, cards ============ */
+html[dir="rtl"]{--serif:'Amiri','Cormorant Garamond','Times New Roman',serif}
+html[dir="rtl"] .display,html[dir="rtl"] .card__name,html[dir="rtl"] .hero__line{line-height:1.5;letter-spacing:0}
+.latin{direction:ltr;unicode-bidi:isolate}
+
+.card{display:block;min-width:0;position:relative}
+.card__media{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ivory);margin-bottom:18px}
+.card__media img{width:100%;height:100%;object-fit:cover}
+.card__media .card__alt{position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease)}
+@media(hover:hover){.card:hover .card__alt{opacity:1}}
+.card__badge{position:absolute;top:14px;inset-inline-start:14px;background:none;color:var(--ink);
+  padding:0 0 2px;font-size:8.5px;letter-spacing:.26em;font-weight:600;text-transform:uppercase;
+  border-bottom:1px solid currentColor;line-height:1.5}
+.card__badge--sale{background:none;color:#8A6A2F}
+.card__name{font-family:var(--serif);font-size:clamp(19px,1.55vw,23px);line-height:1.22}
+.card__meta{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:9px}
+.card__price{font-size:15px;margin-top:9px;display:flex;gap:10px;align-items:baseline}
+.card__price .now{font-weight:600}
+.card__price .old{color:#8B8378;text-decoration:line-through;text-decoration-thickness:1px;font-size:13px}
+.card__swatches{display:flex;gap:6px;margin-top:11px}
+.card__swatches .sw{width:10px;height:10px;border-radius:50%;border:1px solid rgba(43,43,45,.16)}
+.card__stock{margin-top:10px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:7px}
+.card__stock::before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.55}
+.card__stock--low{color:#8A6A2F}
+.card__size{position:absolute;inset-inline:0;bottom:0;padding:12px;text-align:center;
+  background:rgba(243,238,226,.93);border-top:1px solid var(--line);
+  font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);
+  transform:translateY(102%);transition:transform .45s var(--ease)}
+@media(hover:hover){.card:hover .card__size{transform:none}}
+@media(max-width:900px){.card__size{transform:none;position:static;background:none;border:0;
+  padding:10px 0 0;text-align:start;color:var(--muted)}}
+
+.bands{display:flex;flex-direction:column;gap:clamp(34px,4.6vw,72px)}
+.band{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:clamp(14px,2.2vw,34px);align-items:stretch}
+.band .card{display:flex;flex-direction:column;height:100%}
+.band .card__name{margin-top:auto}
+.band--flip{grid-template-columns:1fr 1fr 1.55fr}
+.band--flip .card--lead{order:3}
+@media(max-width:900px){
+  .band,.band--flip{grid-template-columns:1fr 1fr}
+  .band .card--lead{grid-column:1/-1}
+  .band--flip .card--lead{order:0}
+}
+.break{position:relative;margin:clamp(40px,5.5vw,84px) 0;min-height:clamp(300px,44vw,600px);
+  display:flex;align-items:flex-end;overflow:hidden;background:var(--ground)}
+.break img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.break::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,19,16,0) 42%,rgba(20,19,16,.5) 100%)}
+.break__in{position:relative;z-index:1;padding:clamp(24px,4vw,56px) var(--pad);color:var(--ivory);max-width:36ch}
+.break__in p{font-family:var(--serif);font-size:clamp(20px,2.6vw,34px);line-height:1.28}
+.catalog-note{margin-top:clamp(28px,3.4vw,44px);font-size:11px;line-height:1.8;color:var(--muted);
+  letter-spacing:.04em;max-width:54ch}
+
+.count{position:absolute;top:1px;inset-inline-end:1px;min-width:15px;height:15px;border-radius:999px;
+  background:var(--olive);color:var(--ivory);font-size:9px;font-weight:700;display:grid;place-items:center;
+  padding:0 4px;line-height:1}
+.wa-float{background:var(--charcoal);color:var(--ivory);border:1px solid rgba(243,238,226,.22);
+  box-shadow:0 8px 26px rgba(43,43,45,.22)}
+.wa-float:hover{background:var(--olive);color:var(--ivory)}
+.crumbs{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.crumbs a{color:var(--muted)}
+.crumbs a:hover{color:var(--ink)}
