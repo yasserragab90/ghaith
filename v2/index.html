@@ -1280,11 +1280,17 @@ const LAYOUT = 'bands';
       '<option value="low"' + (sort === 'low' ? ' selected' : '') + '>' + esc(nl.sortLow) + '</option>' +
       '<option value="high"' + (sort === 'high' ? ' selected' : '') + '>' + esc(nl.sortHigh) + '</option></select></div>' +
       '</div>' +
-      (list.length
-        ? '<div class="grid">' + list.map(p => card(p.slug)).join('') + '</div>' +
-        '<p class="small mt-24">' + list.length + ' ' + (list.length === 1 ? nl.resultsOne : nl.resultsMany) + ' · ' + esc(nl.collectionNote) + '</p>'
-        : '<div class="empty"><h3 class="display h3">' + esc(nl.emptyTitle) + '</h3><p class="mt-12">' + esc(nl.emptyBody) + '</p></div>') +
-      '</div>';
+      (function () {
+        const isFull = list.length === P.length && (!cat || cat === 'all') && (!sort || sort === 'new');
+        const useBands = isFull && typeof LAYOUT !== 'undefined' && LAYOUT === 'bands';
+        const cards = list.length
+          ? (useBands
+              ? collectionBands(nl) + '<div class="wrap"><p class="small mt-24">' + list.length + ' ' + (list.length === 1 ? nl.resultsOne : nl.resultsMany) + ' · ' + esc(nl.collectionNote) + '</p></div>'
+              : '<div class="grid">' + list.map(p => card(p.slug)).join('') + '</div>' +
+                '<p class="small mt-24">' + list.length + ' ' + (list.length === 1 ? nl.resultsOne : nl.resultsMany) + ' · ' + esc(nl.collectionNote) + '</p>')
+          : '<div class="empty"><h3 class="display h3">' + esc(nl.emptyTitle) + '</h3><p class="mt-12">' + esc(nl.emptyBody) + '</p></div>';
+        return useBands ? '</div>' + cards : cards + '</div>';
+      })();
   }
 
   function viewProduct(slug) {
