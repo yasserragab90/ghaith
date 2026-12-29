@@ -561,6 +561,12 @@ html[dir="rtl"] .card__name{line-height:1.45}
   .grid{padding:0 clamp(0px,1.5vw,28px)}
 }
 
+/* phone: show the whole garment rather than a wall of surface */
+@media(max-width:860px){
+  .hero__media{background:#F2EEE2}
+  .hero__media img{object-fit:contain;object-position:50% 50%}
+}
+
 /* header alignment + last touches */
 .header-left{display:flex;align-items:center;gap:8px;min-width:0}
 @media(max-width:860px){
