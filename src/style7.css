@@ -1,0 +1,19 @@
+/* ============ v5: products with presence ============ */
+@media(min-width:901px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:clamp(44px,5vw,92px) clamp(26px,3.2vw,60px)}
+}
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr;gap:clamp(34px,7vw,52px)}
+}
+.card__media{margin-bottom:clamp(14px,1.4vw,22px);background:transparent}
+.card__name{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.55vw,26px);line-height:1.2;letter-spacing:0}
+html[dir="rtl"] .card__name{line-height:1.45}
+.card__meta{font-size:11.5px;letter-spacing:.14em}
+.card__price{font-size:clamp(15px,1.15vw,18px);margin-top:8px}
+.card__price .old{font-size:clamp(12px,.95vw,15px)}
+.card__stock{margin-top:10px}
+.card__size{font-size:11px}
+/* the grid breathes: wide margins, single column of attention */
+@media(min-width:901px){
+  .grid{padding:0 clamp(0px,1.5vw,28px)}
+}

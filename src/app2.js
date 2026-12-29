@@ -36,7 +36,7 @@
     const band = (lead, rest, flip) => '<div class="band' + (flip ? ' band--flip' : '') + '">' +
       card(lead, { lead: true, eager: true }) + rest.map(s => card(s)).join('') + '</div>';
     const brk = (img, line) => '<div class="break"><img src="' + img + '" alt="" loading="lazy" decoding="async">' +
-      '<div class="break__in"><p>' + esc(line) + '</p></div></div>';
+      (line ? '<div class="break__in"><p>' + esc(line) + '</p></div>' : '') + '</div>';
     const wrap = h => '<div class="wrap">' + h + '</div>';
     return wrap(band('heavyweight-tee', ['linen-shirt', 'denim-shirt'])) +
       brk(IMG.lookbook, nl.breakLine1) +
@@ -61,6 +61,20 @@
       (lede ? '<p class="lede mt-24">' + esc(lede) + '</p>' : '') + '</div>';
   }
 
+  /* the one loud beat: full-bleed cloth, one line */
+  function moment() {
+    if (typeof MOMENT === 'undefined' || !MOMENT) return '';
+    const ar = state.lang === 'ar';
+    return '<section class="moment" aria-label="' + (ar ? 'القماش' : 'The cloth') + '">' +
+      '<img class="moment__img" src="' + IMG.moment + '" alt="" loading="lazy" decoding="async">' +
+      '<div class="moment__scrim"></div>' +
+      '<div class="moment__in">' +
+      '<span class="moment__kick">' + (ar ? 'من داخل القماش' : 'From inside the cloth') + '</span>' +
+      '<h2 class="display moment__line">' + (ar ? 'اقترب أكثر.' : 'Come closer.') + '</h2>' +
+      '<span class="moment__rule"></span>' +
+      '</div></section>';
+  }
+
   /* ---------------- views ---------------- */
   function viewHome() {
     const nl = T[state.lang];
@@ -79,6 +93,7 @@
       '</div>' +
       '<div class="hero__media"><img src="' + IMG.hero + '" alt="" fetchpriority="high" decoding="async"></div>' +
       '</section>' +
+      moment() +
 
       '<section class="lookbook">' +
       '<img src="' + IMG.lookbook + '" alt="" loading="lazy" decoding="async">' +

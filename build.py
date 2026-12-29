@@ -1,11 +1,12 @@
 import json, re, os, sys
 
 VER = sys.argv[1] if len(sys.argv) > 1 else 'v2'
-LAYOUT = 'grid' if VER == 'v3' else 'bands'
+LAYOUT = 'grid' if VER in ('v3', 'v4', 'v5') else 'bands'
 
 D = '/workspace/ghaith'
 data = json.load(open(f'{D}/data.json'))
-art = json.load(open(f'{D}/art-v3.json' if VER == 'v3' else f'{D}/art.json'))
+ART = {'v2': 'art.json'}.get(VER, 'art-v5.json' if VER == 'v5' else 'art-v3.json')
+art = json.load(open(f'{D}/{ART}'))
 
 photos = dict(data['photos'])
 photos.setdefault('about-rack', data['photos']['lookbook'])
@@ -13,6 +14,11 @@ photos.setdefault('d-yarn', data['photos']['j1'])
 photos.setdefault('d-thread', data['photos']['j2'])
 photos.setdefault('d-stitch', data['photos']['story'])
 photos.setdefault('d-rack', data['photos']['j3'])
+if VER == 'v5':
+    photos['hero'] = json.load(open(f'{D}/art-v5.json'))['leather-jacket']['flat']
+if VER == 'v4':
+    photos['moment'] = 'data:image/jpeg;base64,' + __import__('base64').b64encode(
+        open(f'{D}/assets/moment.jpg', 'rb').read()).decode()
 
 
 def strip_decl(src, name):
@@ -28,8 +34,12 @@ SIZES = strip_decl(data['SIZES'], 'SIZE_TABLES')
 T = strip_decl(data['T'], 'T')
 
 css_files = ['style.css', 'style2.css', 'style3.css', 'style4.css']
-if VER == 'v3':
+if VER in ('v3', 'v4', 'v5'):
     css_files.append('style5.css')
+if VER == 'v5':
+    css_files.append('style7.css')
+if VER == 'v4':
+    css_files.append('style6.css')
 css = '\n'.join(open(f'{D}/src/{f}').read() for f in css_files)
 css += """
 /* header alignment + last touches */
@@ -45,7 +55,7 @@ html[dir="rtl"] .lookbook__line,html[dir="rtl"] .hero__line,html[dir="rtl"] .dis
 
 body = open(f'{D}/src/body.html').read()
 js = '\n'.join(open(f'{D}/src/{f}').read() for f in ('app1.js', 'app2.js', 'app3.js'))
-js = "const LAYOUT = '" + LAYOUT + "';\n" + js
+js = "const LAYOUT = '" + LAYOUT + "';\nconst MOMENT = " + ('true' if VER == 'v4' else 'false') + ";\n" + js
 js = (js.replace('__PHOTOS__', json.dumps(photos))
         .replace('__ART__', json.dumps(art))
         .replace('__P__', P)
@@ -53,7 +63,7 @@ js = (js.replace('__PHOTOS__', json.dumps(photos))
         .replace('__SIZES__', SIZES)
         .replace('__T__', T))
 
-LANG_ATTR = 'lang="ar" dir="rtl"' if VER == 'v3' else 'lang="en" dir="ltr"'
+LANG_ATTR = 'lang="ar" dir="rtl"' if VER in ('v3', 'v4', 'v5') else 'lang="en" dir="ltr"'
 
 STATIC_MAIN = """<main id="view" tabindex="-1">
   <section class="wrap page-head">
@@ -116,7 +126,7 @@ AR_FIXES = [
     ('تريكو مضلع، كامل', 'تريكو مضلع، جملي'),
 ]
 
-BODY = body.replace('<main id="view" tabindex="-1"></main>', STATIC_MAIN) if VER == 'v3' else body
+BODY = body.replace('<main id="view" tabindex="-1"></main>', STATIC_MAIN) if VER in ('v3', 'v4', 'v5') else body
 
 html = f"""<!doctype html>
 <html {LANG_ATTR}>
@@ -146,7 +156,7 @@ html = f"""<!doctype html>
 </html>
 """
 
-if VER == 'v3':
+if VER in ('v3', 'v4', 'v5'):
     html = html.replace("sessionStorage.getItem('ghaith.lang') || 'en'", "sessionStorage.getItem('ghaith.lang') || 'ar'")
     missed = []
     for old, new in AR_FIXES:
@@ -155,6 +165,13 @@ if VER == 'v3':
         html = html.replace(old, new)
     if missed:
         print('WARNING: fixes not applied:', missed)
+
+if VER == 'v2':
+    for line in ("breakLine2: 'Every seam is finished by hand, in Cairo.'",
+                 "breakLine2: 'كل خيط يُنهى باليد، في القاهرة.'"):
+        if line not in html:
+            print('WARNING: seam line not found:', line[:40])
+        html = html.replace(line, "breakLine2: ''")
 
 os.makedirs(f'{D}/{VER}', exist_ok=True)
 open(f'{D}/{VER}/index.html', 'w', encoding='utf-8').write(html)
