@@ -1,11 +1,13 @@
 import json, re, os, sys
 
 VER = sys.argv[1] if len(sys.argv) > 1 else 'v2'
-LAYOUT = 'grid' if VER in ('v3', 'v4', 'v5') else 'bands'
+SHARP = VER in ('v5', 'v6', 'v7')
+GROUND = 'deep' if VER == 'v6' else 'ivory'
+LAYOUT = 'grid' if VER in ('v3', 'v4', 'v5', 'v6', 'v7') else 'bands'
 
 D = '/workspace/ghaith'
 data = json.load(open(f'{D}/data.json'))
-ART = {'v2': 'art.json'}.get(VER, 'art-v5.json' if VER == 'v5' else 'art-v3.json')
+ART = 'art.json' if VER == 'v2' else ('art-v5.json' if SHARP else 'art-v3.json')
 art = json.load(open(f'{D}/{ART}'))
 
 photos = dict(data['photos'])
@@ -14,13 +16,43 @@ photos.setdefault('d-yarn', data['photos']['j1'])
 photos.setdefault('d-thread', data['photos']['j2'])
 photos.setdefault('d-stitch', data['photos']['story'])
 photos.setdefault('d-rack', data['photos']['j3'])
-if VER == 'v5':
+if SHARP:
     # the hero gets its own larger file so it stays sharp while the tiles stay light
     photos['hero'] = 'data:image/jpeg;base64,' + __import__('base64').b64encode(
         open(f'{D}/assets/hero-v5.jpg', 'rb').read()).decode()
 if VER == 'v4':
     photos['moment'] = 'data:image/jpeg;base64,' + __import__('base64').b64encode(
         open(f'{D}/assets/moment.jpg', 'rb').read()).decode()
+
+
+SRCSET = {}
+if SHARP:
+    import shutil
+    imgdir = f'{D}/{VER}/img'
+    if os.path.isdir(imgdir):
+        shutil.rmtree(imgdir)
+    os.makedirs(imgdir)
+    for fn in os.listdir(f'{D}/img-src/{GROUND}'):
+        shutil.copy(f'{D}/img-src/{GROUND}/{fn}', f'{imgdir}/{fn}')
+    shutil.copytree(f'{D}/img-src/photos', f'{imgdir}/photos')
+    # the page photographs are files of their own now, not inline data
+    urimap = {photos[k]: 'img/photos/%s.webp' % k
+              for k in ('lookbook', 'story', 'j1', 'j2', 'j3', 'about1', 'about2')}
+    for k, v in list(photos.items()):
+        if v in urimap:
+            photos[k] = urimap[v]
+    photos['hero'] = 'img/hero-1000.jpg'
+    SRCSET['img/hero-1000.jpg'] = (' srcset="img/hero-700.jpg 700w, img/hero-1000.jpg 1000w"'
+                                   ' sizes="(max-width:860px) 100vw, 54vw"')
+    # the tiles: 900 for a high-DPR screen, 600 for a 1x one
+    for slug in list(art):
+        for kind, suf in (('flat', ''), ('alt', '-alt')):
+            if art[slug].get(kind):
+                base = 'img/%s%s' % (slug, suf)
+                art[slug][kind] = base + '-900.jpg'
+                SRCSET[base + '-900.jpg'] = (
+                    ' srcset="%s-600.jpg 600w, %s-900.jpg 900w"'
+                    ' sizes="(max-width:900px) 92vw, 600px"' % (base, base))
 
 
 def strip_decl(src, name):
@@ -36,13 +68,20 @@ SIZES = strip_decl(data['SIZES'], 'SIZE_TABLES')
 T = strip_decl(data['T'], 'T')
 
 css_files = ['style.css', 'style2.css', 'style3.css', 'style4.css']
-if VER in ('v3', 'v4', 'v5'):
+if VER in ('v3', 'v4', 'v5', 'v6', 'v7'):
     css_files.append('style5.css')
-if VER == 'v5':
+if SHARP:
     css_files.append('style7.css')
 if VER == 'v4':
     css_files.append('style6.css')
 css = '\n'.join(open(f'{D}/src/{f}').read() for f in css_files)
+if VER == 'v7':
+    css += """
+/* hairline tile edge: the alternative to a deeper ground */
+.card__media,.g-main{position:relative}
+.card__media::after,.g-main::after{content:'';position:absolute;inset:0;border:1px solid rgba(43,43,45,.14);pointer-events:none}
+"""
+
 css += """
 /* header alignment + last touches */
 .header-left{display:flex;align-items:center;gap:8px;min-width:0}
@@ -64,8 +103,26 @@ js = (js.replace('__PHOTOS__', json.dumps(photos))
         .replace('__POSTS__', POSTS)
         .replace('__SIZES__', SIZES)
         .replace('__T__', T))
+js = ("const SRCSET = " + json.dumps(SRCSET) + ";\n"
+      "const HOVER = (typeof matchMedia === 'function') && matchMedia('(hover:hover) and (pointer:fine)').matches;\n"
+      "function ss(u){ return SRCSET[u] || ''; }\n"
+      "function ssd(u){ return ss(u).replace(' srcset=',' data-srcset='); }\n"
+      # tiles below the first row are fetched only when they come near the screen,
+      # so the first screen carries the first row and nothing else
+      "function _lzLoad(im){ if(im.dataset.srcset) im.srcset=im.dataset.srcset;\n"
+      "  if(im.dataset.src) im.src=im.dataset.src;\n"
+      "  im.removeAttribute('data-src'); im.removeAttribute('data-srcset'); }\n"
+      "var _lzT = 0;\n"
+      "function lazyScan(){ if(_lzT) return; _lzT = setTimeout(function(){ _lzT = 0;\n"
+      "  var vh = window.innerHeight || 800, ims = document.querySelectorAll('img[data-src]');\n"
+      "  for(var i=0;i<ims.length;i++){ var r = ims[i].getBoundingClientRect();\n"
+      "    if(r.top < vh + 300 && r.bottom > -300) _lzLoad(ims[i]); } }, 50); }\n"
+      "window.addEventListener('scroll', lazyScan, {passive:true});\n"
+      "window.addEventListener('resize', lazyScan);\n"
+      "window.addEventListener('load', lazyScan);\n"
+      "new MutationObserver(lazyScan).observe(document.documentElement,{childList:true,subtree:true});\n") + js
 
-LANG_ATTR = 'lang="ar" dir="rtl"' if VER in ('v3', 'v4', 'v5') else 'lang="en" dir="ltr"'
+LANG_ATTR = 'lang="ar" dir="rtl"' if VER in ('v3', 'v4', 'v5', 'v6', 'v7') else 'lang="en" dir="ltr"'
 
 STATIC_MAIN = """<main id="view" tabindex="-1">
   <section class="wrap page-head">
@@ -152,7 +209,7 @@ AR_FIXES = [
     ('تريكو مضلع، كامل', 'تريكو مضلع، جملي'),
 ]
 
-BODY = body.replace('<main id="view" tabindex="-1"></main>', STATIC_MAIN) if VER in ('v3', 'v4', 'v5') else body
+BODY = body.replace('<main id="view" tabindex="-1"></main>', STATIC_MAIN) if VER in ('v3', 'v4', 'v5', 'v6', 'v7') else body
 
 html = f"""<!doctype html>
 <html {LANG_ATTR}>
@@ -185,7 +242,21 @@ html = f"""<!doctype html>
 for _o, _n in ALWAYS:
     html = html.replace(_o, _n)
 
-if VER in ('v3', 'v4', 'v5'):
+if SHARP:
+    # the typefaces are files of their own: inline they were re-downloaded with
+    # every page view, and a woff2 does not gzip, so the page carried them whole.
+    os.makedirs(f'{D}/{VER}/fonts', exist_ok=True)
+    _b64 = __import__('base64')
+    _n = [0]
+
+    def _font(m):
+        _n[0] += 1
+        name = 'f%d.woff2' % _n[0]
+        open(f'{D}/{VER}/fonts/{name}', 'wb').write(_b64.b64decode(m.group(1)))
+        return 'url(fonts/%s)' % name
+    html = re.sub(r'url\(data:font/woff2;base64,([A-Za-z0-9+/=]+)\)', _font, html)
+
+if VER in ('v3', 'v4', 'v5', 'v6', 'v7'):
     html = html.replace("sessionStorage.getItem('ghaith.lang') || 'en'", "sessionStorage.getItem('ghaith.lang') || 'ar'")
     missed = []
     for old, new in AR_FIXES:

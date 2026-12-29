@@ -174,7 +174,7 @@
     body.innerHTML = state.items.map((i, idx) => {
       const p = bySlug(i.slug);
       return '<div class="ci">' +
-        '<div class="ci-img"><img src="' + art(p.slug) + '" alt="' + esc(L(p.name)) + '"></div>' +
+        '<div class="ci-img"><img src="' + art(p.slug) + '"' + ss(art(p.slug)) + ' alt="' + esc(L(p.name)) + '"></div>' +
         '<div><div class="ci-name">' + esc(L(p.name)) + '</div>' +
         '<div class="ci-meta">' + t('sizeLabel') + ' ' + i.size + '</div>' +
         '<div class="ci-line"><div class="ci-qty">' +

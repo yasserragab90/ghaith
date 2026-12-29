@@ -15,8 +15,10 @@
     const altText = L(p.name) + ', ' + L(p.colour) + (mat ? ', ' + mat : '');
     return '<a class="card' + (opts.lead ? ' card--lead' : '') + '" href="#/product/' + p.slug + '">' +
       '<div class="card__media">' + badge +
-        '<img class="card__flat" src="' + art(p.slug) + '" alt="' + esc(altText) + '" loading="' + (opts.eager ? 'eager' : 'lazy') + '" decoding="async">' +
-        (alt ? '<img class="card__alt" src="' + alt + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' : '') +
+        (opts.eager
+          ? '<img class="card__flat" src="' + art(p.slug) + '"' + ss(art(p.slug)) + ' alt="' + esc(altText) + '" loading="eager" decoding="async">'
+          : '<img class="card__flat" data-src="' + art(p.slug) + '"' + ssd(art(p.slug)) + ' alt="' + esc(altText) + '" decoding="async">') +
+        (alt && HOVER ? '<img class="card__alt" src="' + alt + '"' + ss(alt) + ' alt="" aria-hidden="true" loading="lazy" decoding="async">' : '') +
         '<span class="card__size">' + esc(nl.selectSize) + '</span>' +
       '</div>' +
       '<div class="card__name">' + esc(L(p.name)) + '</div>' +
@@ -31,7 +33,7 @@
   function collectionBands(nl) {
     if (typeof LAYOUT !== 'undefined' && LAYOUT === 'grid') {
       return '<div class="wrap"><div class="grid">' +
-        P.map(function (p, i) { return card(p.slug, { eager: i < 3 }); }).join('') + '</div></div>';
+        P.map(function (p, i) { return card(p.slug, { eager: i < 2 }); }).join('') + '</div></div>';
     }
     const band = (lead, rest, flip) => '<div class="band' + (flip ? ' band--flip' : '') + '">' +
       card(lead, { lead: true, eager: true }) + rest.map(s => card(s)).join('') + '</div>';
@@ -91,7 +93,7 @@
       '</div>' +
       '<p class="hero__note">' + esc(nl.heroNote) + '</p>' +
       '</div>' +
-      '<div class="hero__media"><img src="' + IMG.hero + '" alt="" fetchpriority="high" decoding="async"></div>' +
+      '<div class="hero__media"><img src="' + IMG.hero + '"' + ss(IMG.hero) + ' alt="" fetchpriority="high" decoding="async"></div>' +
       '</section>' +
       moment() +
 
@@ -183,12 +185,12 @@
     return '<div class="wrap">' + '<div class="crumbs">' + crumb + '</div>' + '</div>' +
       '<div class="wrap pdp">' +
       '<div class="gallery">' +
-      '<div class="g-main"><img id="gMain" src="' + shots[0].src + '" alt="' + esc(L(p.name)) + '"></div>' +
+      '<div class="g-main"><img id="gMain" src="' + shots[0].src + '"' + ss(shots[0].src) + ' alt="' + esc(L(p.name)) + '"></div>' +
       '<div class="g-thumbs">' + shots.map((s, i) =>
         '<button data-i="' + i + '" aria-current="' + (i === 0) + '" aria-label="' + esc(L(p.name)) + ' ' + (i + 1) + '">' +
-        '<img src="' + s.src + '" alt="" loading="lazy"></button>').join('') + '</div>' +
+        '<img src="' + s.src + '"' + ss(s.src) + ' alt="" loading="lazy"></button>').join('') + '</div>' +
       '<div class="g-strip">' + shots.map(s =>
-        '<figure><img src="' + s.src + '" alt="' + esc(L(p.name)) + '" loading="lazy" decoding="async"></figure>').join('') + '</div>' +
+        '<figure><img src="' + s.src + '"' + ss(s.src) + ' alt="' + esc(L(p.name)) + '" loading="lazy" decoding="async"></figure>').join('') + '</div>' +
       '<p class="small" style="margin-top:12px">' + esc(nl.studyNote) + '</p>' +
       '</div>' +
       '<div class="pd-info">' +
