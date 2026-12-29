@@ -33,3 +33,7 @@ html[dir="rtl"] .card__price{justify-content:flex-start}
   .card__stock{margin-top:8px;font-size:9.5px}
   .card__swatches{margin-top:8px}
 }
+
+/* struck old price: legible on ivory at every width */
+.card__price .old,.pd-price .old,.ci-price .old,.ci-line .old{color:#6A6259;text-decoration-thickness:1px}
+@media(max-width:640px){.card__price .old{color:#635B52}}

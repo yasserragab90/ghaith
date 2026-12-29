@@ -537,6 +537,10 @@ html[dir="rtl"] .card__price{justify-content:flex-start}
   .card__swatches{margin-top:8px}
 }
 
+/* struck old price: legible on ivory at every width */
+.card__price .old,.pd-price .old,.ci-price .old,.ci-line .old{color:#6A6259;text-decoration-thickness:1px}
+@media(max-width:640px){.card__price .old{color:#635B52}}
+
 /* header alignment + last touches */
 .header-left{display:flex;align-items:center;gap:8px;min-width:0}
 @media(max-width:860px){
@@ -700,19 +704,19 @@ const LAYOUT = 'grid';
          ar:'واسع في الجسم بكتف منخفض. خذ مقاسك المعتاد.'} },
 
   { slug:'denim-shirt', cat:'men', badge:null, price:890, old:null, hex:'#3B4A63',
-    name:{en:'Denim Shirt', ar:'قميص دنيم'}, colour:{en:'Indigo', ar:'نيلي'},
+    name:{en:'Denim Shirt', ar:'قميص جينز'}, colour:{en:'Indigo', ar:'نيلي'},
     sizes:['S','M','L','XL'], imgs:['p-denimshirt','d-stitch','d-thread','d-lines'],
     short:{en:'A work shirt in mid-weight indigo denim. Two chest pockets, corozo buttons, and a collar that holds.',
-           ar:'قميص عمل من دنيم نيلي متوسط الوزن. جيبان على الصدر، أزرار كوروزو، وياقة تحفظ شكلها.'},
+           ar:'قميص عمل من جينز نيلي متوسط الوزن. جيبان على الصدر، أزرار كوروزو، وياقة تحفظ شكلها.'},
     fabric:{en:'Mid-weight indigo denim, rinsed once. It will fade where you fold it.',
-            ar:'دنيم نيلي متوسط الوزن، مغسول مرة. سيتلاشى لونه عند مواضع الطيّ.'},
+            ar:'جينز نيلي متوسط الوزن، مغسول مرة. سيتلاشى لونه عند مواضع الطيّ.'},
     care:{en:['Wash cold and rarely','Inside out, with like colours','Line dry','Iron on the reverse'],
           ar:['اغسل بماء بارد وعلى فترات متباعدة','مقلوبًا ومع ألوان مشابهة','جفّف على الحبل','اكوِ على الظهر']},
     fit:{en:'Regular through the body, straight hem. Take your usual size.',
          ar:'معتدل في الجسم بطرف مستقيم. خذ مقاسك المعتاد.'} },
 
   { slug:'field-shirt', cat:'men', badge:'new', price:1650, old:null, hex:'#4A4E33',
-    name:{en:'Field Shirt، Olive', ar:'قميص فيلد، زيتوني'}, colour:{en:'Olive', ar:'زيتوني'},
+    name:{en:'Field Shirt، Olive', ar:'قميص ميداني، زيتوني'}, colour:{en:'Olive', ar:'زيتوني'},
     sizes:['S','M','L','XL'], imgs:['p-fieldshirt','d-drape','d-stitch','d-thread'],
     short:{en:'An overshirt in olive cotton twill, cut to layer over a tee or a knit. Deep pockets, matte finish.',
            ar:'قميص خارجي من تويل قطني زيتوني، مقصوص ليُلبس فوق تيشيرت أو تريكو. جيوب عميقة وملمس مطفي.'},
@@ -736,12 +740,12 @@ const LAYOUT = 'grid';
          ar:'واسع بكتف منخفض. خذ مقاسك المعتاد.'} },
 
   { slug:'rib-knit', cat:'women', badge:null, price:1450, old:null, hex:'#B49A78',
-    name:{en:'Rib Knit، Camel', ar:'تريكو مضلّع، جملي'}, colour:{en:'Camel', ar:'جملي'},
+    name:{en:'Rib Knit، Camel', ar:'تريكو مضلع، جملي'}, colour:{en:'Camel', ar:'جملي'},
     sizes:['XS','S','M','L'], imgs:['p-ribknit','d-yarn','d-thread','d-drape'],
     short:{en:'A fine rib knit that follows the body without gripping it. Made to be the layer you reach for first.',
-           ar:'تريكو مضلّع ناعم يتبع الجسم دون أن يشدّه. الطبقة التي تمتدّ إليها أولًا.'},
+           ar:'تريكو مضلع ناعم يتبع الجسم دون أن يشدّه. الطبقة التي تمتدّ إليها أولًا.'},
     fabric:{en:'Fine ribbed cotton-wool blend, knitted in one piece to keep the line clean.',
-            ar:'مزيج قطن وصوف مضلّع ناعم، محبوك كقطعة واحدة ليظل الخط نظيفًا.'},
+            ar:'مزيج قطن وصوف مضلع ناعم، محبوك كقطعة واحدة ليظل الخط نظيفًا.'},
     care:{en:['Hand wash cold','Do not wring','Dry flat','Fold, never hang'],
           ar:['اغسل باليد بماء بارد','لا تعصر','جفّف مسطّحًا','اطوِه ولا تعلّقه']},
     fit:{en:'Close to the body with a little ease. Take your usual size.',
@@ -751,9 +755,9 @@ const LAYOUT = 'grid';
     name:{en:'Straight Denim', ar:'جينز مستقيم'}, colour:{en:'Indigo', ar:'نيلي'},
     sizes:['28','30','32','34','36'], imgs:['p-denim','d-stitch','d-lines','d-thread'],
     short:{en:'A straight leg with a mid rise, in a denim heavy enough to hold a crease and soft enough to live in.',
-           ar:'ساق مستقيمة بوسط مرتفع، من دنيم ثقيل بما يكفي ليحفظ الطيّة، وناعم بما يكفي للاستعمال اليومي.'},
+           ar:'ساق مستقيمة بوسط مرتفع، من جينز ثقيل بما يكفي ليحفظ الطيّة، وناعم بما يكفي للاستعمال اليومي.'},
     fabric:{en:'Heavy indigo denim, rinsed once. Expect it to mould to you in the first month.',
-            ar:'دنيم نيلي ثقيل، مغسول مرة. سيتشكّل على جسمك في الشهر الأول.'},
+            ar:'جينز نيلي ثقيل، مغسول مرة. سيتشكّل على جسمك في الشهر الأول.'},
     care:{en:['Wash cold, inside out, rarely','Line dry','No tumble dryer'],
           ar:['اغسل بماء بارد ومقلوبًا وعلى فترات متباعدة','جفّف على الحبل','بدون مجفّف']},
     fit:{en:'Straight through the leg, mid rise. Take your usual waist.',
@@ -763,7 +767,7 @@ const LAYOUT = 'grid';
     name:{en:'Leather Jacket، Black', ar:'جاكيت جلد، أسود'}, colour:{en:'Black', ar:'أسود'},
     sizes:['S','M','L','XL'], imgs:['p-leather','d-lines','d-stitch','d-rack'],
     short:{en:'A clean moto jacket in black leather, stripped of hardware. It should look better in ten years than it does today.',
-           ar:'جاكيت موتو نقي من الجلد الأسود، بلا زخارف معدنية. يجب أن يبدو أفضل بعد عشر سنوات مما هو اليوم.'},
+           ar:'جاكيت جلد أسود بقصة دراجة، بلا زخارف معدنية. يجب أن يبدو أفضل بعد عشر سنوات مما هو اليوم.'},
     fabric:{en:'Full-grain leather with a matte finish and a light lining.',
             ar:'جلد كامل الحبيبات بملمس مطفي وبطانة خفيفة.'},
     care:{en:['Wipe with a dry cloth','Condition once a year','Keep on a wide hanger','Never machine wash'],
@@ -806,7 +810,7 @@ const LAYOUT = 'grid';
       en:['Most collections begin with a sketch and then go looking for a fabric that can survive it. We do it the other way round. The cloth arrives first: a bolt of linen that creases in the right places, a denim with a weight that holds a line, a wool that is soft without being limp. Then we ask what it wants to become.',
           'It sounds slower, and it is. It also removes most of the ways a piece can fail. When the fabric is right, the cut can be simple, the details can be few, and the garment still reads as considered. When the fabric is wrong, no amount of trim will save it.',
           'This is also why our line is short. We would rather have nine pieces we can defend than forty we cannot.'],
-      ar:['تبدأ معظم المجموعات برسم، ثم تبحث عن قماش يحتمل هذا الرسم. نحن نفعل العكس. يأتي القماش أولًا: لفة كتان تتجعّد في المواضع الصحيحة، دنيم بوزن يحفظ الخط، صوف ناعم دون أن يكون رخوًا. ثم نسأل: ماذا يريد أن يصير؟',
+      ar:['تبدأ معظم المجموعات برسم، ثم تبحث عن قماش يحتمل هذا الرسم. نحن نفعل العكس. يأتي القماش أولًا: لفة كتان تتجعّد في المواضع الصحيحة، جينز بوزن يحفظ الخط، صوف ناعم دون أن يكون رخوًا. ثم نسأل: ماذا يريد أن يصير؟',
           'يبدو هذا أبطأ، وهو كذلك. لكنه يُلغي معظم طرق فشل القطعة. حين يكون القماش صحيحًا، يمكن أن تكون القصة بسيطة والتفاصيل قليلة، وتبقى القطعة محسوبة. وحين يكون القماش خاطئًا، لا شيء يُنقذها.',
           'ولهذا أيضًا خطنا قصير. نفضّل تسع قطع ندافع عنها على أربعين لا نستطيع.']}
   },
@@ -1036,11 +1040,11 @@ const LAYOUT = 'grid';
   const MATERIAL = {
     'heavyweight-tee': { en: 'Cotton jersey', ar: 'قطن جيرسي' },
     'linen-shirt': { en: 'Washed linen', ar: 'كتان مغسول' },
-    'denim-shirt': { en: 'Cotton denim', ar: 'دنيم قطني' },
+    'denim-shirt': { en: 'Cotton denim', ar: 'جينز قطني' },
     'field-shirt': { en: 'Cotton twill', ar: 'تويل قطني' },
     'wool-knit': { en: 'Merino wool', ar: 'صوف ميرينو' },
-    'rib-knit': { en: 'Merino rib', ar: 'صوف مضلّع' },
-    'straight-denim': { en: 'Rigid denim', ar: 'دنيم خشن' },
+    'rib-knit': { en: 'Merino rib', ar: 'صوف مضلع' },
+    'straight-denim': { en: 'Rigid denim', ar: 'جينز خشن' },
     'leather-jacket': { en: 'Lambskin', ar: 'جلد غنم' },
     'little-knit': { en: 'Cotton knit', ar: 'تريكو قطني' }
   };
