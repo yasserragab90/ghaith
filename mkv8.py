@@ -1,7 +1,7 @@
 import shutil, os
 from PIL import Image
 if os.path.isdir('v8'): shutil.rmtree('v8')
-shutil.copytree('v6','v8')
+shutil.copytree('v6','v8',dirs_exist_ok=True)
 for src,dst in (('shots/tile-maroon-mark.png','set-maroon'),('shots/tile-black-mark.png','set-black'),
                 ('v8img-grey.jpg','set-grey'),('v8img-rack.jpg','set-rack')):
     Image.open(src).convert('RGB').save('v8/img/%s-900.jpg'%dst,quality=88,subsampling=0)

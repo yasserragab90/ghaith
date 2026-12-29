@@ -587,6 +587,11 @@ html[dir="rtl"] .lookbook__line,html[dir="rtl"] .hero__line,html[dir="rtl"] .dis
 }
 
 </style>
+<style>
+/* one photograph: show it, on the phone too, instead of an empty carousel */
+.gallery--single .g-main{display:block}
+.gallery--single .g-main img{width:100%;height:100%;object-fit:cover}
+</style>
 </head>
 <body>
 <a class="sr" href="#view">Skip to content</a>
@@ -1439,17 +1444,17 @@ const MOMENT = false;
       '<a href="#/collection">' + esc(nl.nav.collection) + '</a><span>/</span><span>' + esc(L(p.name)) + '</span>';
     const related = P.filter(x => x.slug !== p.slug && x.cat === p.cat).slice(0, 3);
     const rel = related.length ? related : P.filter(x => x.slug !== p.slug).slice(0, 3);
-    const shots = [{ src: art(p.slug), label: 'flat' }, { src: art(p.slug, 'alt') || art(p.slug, 'swatch'), label: 'detail' }];
+    const _srcs = [art(p.slug), art(p.slug, 'alt') || art(p.slug, 'swatch')].filter((s, i, a) => s && a.indexOf(s) === i);
+    const shots = _srcs.map((s, i) => ({ src: s, label: i ? 'detail' : 'flat' }));
 
     return '<div class="wrap">' + '<div class="crumbs">' + crumb + '</div>' + '</div>' +
       '<div class="wrap pdp">' +
-      '<div class="gallery">' +
+      '<div class="gallery' + (shots.length > 1 ? '' : ' gallery--single') + '">' +
       '<div class="g-main"><img id="gMain" src="' + shots[0].src + '"' + ss(shots[0].src) + ' alt="' + esc(L(p.name)) + '"></div>' +
-      '<div class="g-thumbs">' + shots.map((s, i) =>
+      (shots.length > 1 ? '<div class="g-thumbs">' + shots.map((s, i) =>
         '<button data-i="' + i + '" aria-current="' + (i === 0) + '" aria-label="' + esc(L(p.name)) + ' ' + (i + 1) + '">' +
-        '<img src="' + s.src + '"' + ss(s.src) + ' alt="" loading="lazy"></button>').join('') + '</div>' +
-      '<div class="g-strip">' + shots.map(s =>
-        '<figure><img src="' + s.src + '"' + ss(s.src) + ' alt="' + esc(L(p.name)) + '" loading="lazy" decoding="async"></figure>').join('') + '</div>' +
+        '<img src="' + s.src + '"' + ss(s.src) + ' alt="" loading="lazy"></button>').join('') + '</div>' : '') + (shots.length > 1 ? '<div class="g-strip">' + shots.map(s =>
+        '<figure><img src="' + s.src + '"' + ss(s.src) + ' alt="' + esc(L(p.name)) + '" loading="lazy" decoding="async"></figure>').join('') + '</div>' : '') +
       '<p class="small" style="margin-top:12px">' + esc(nl.studyNote) + '</p>' +
       '</div>' +
       '<div class="pd-info">' +
