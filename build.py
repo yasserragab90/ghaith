@@ -166,12 +166,9 @@ if VER in ('v3', 'v4', 'v5'):
     if missed:
         print('WARNING: fixes not applied:', missed)
 
-if VER == 'v2':
-    for line in ("breakLine2: 'Every seam is finished by hand, in Cairo.'",
-                 "breakLine2: 'كل خيط يُنهى باليد، في القاهرة.'"):
-        if line not in html:
-            print('WARNING: seam line not found:', line[:40])
-        html = html.replace(line, "breakLine2: ''")
+for line in ("breakLine2: 'Every seam is finished by hand, in Cairo.'",
+             "breakLine2: 'كل خيط يُنهى باليد، في القاهرة.'"):
+    html = html.replace(line, "breakLine2: ''")
 
 os.makedirs(f'{D}/{VER}', exist_ok=True)
 open(f'{D}/{VER}/index.html', 'w', encoding='utf-8').write(html)

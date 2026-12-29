@@ -662,6 +662,7 @@ html[dir="rtl"] .lookbook__line,html[dir="rtl"] .hero__line,html[dir="rtl"] .dis
 
 <script>
 const LAYOUT = 'grid';
+const MOMENT = false;
 (function () {
   'use strict';
 
@@ -1000,7 +1001,7 @@ const LAYOUT = 'grid';
     stockLast: 'Last piece',
     selectSize: 'Select size',
     breakLine1: 'Cut once, worn for years. The rail before the shop.',
-    breakLine2: 'Every seam is finished by hand, in Cairo.'
+    breakLine2: ''
   });
   Object.assign(T.ar, {
     heroLine: 'تسع قطع، تُقص مرة واحدة، وتبقى في الخط ما دام القماش.',
@@ -1018,7 +1019,7 @@ const LAYOUT = 'grid';
     stockLast: 'آخر قطعة',
     selectSize: 'اختر المقاس',
     breakLine1: 'تُقص مرة واحدة، وتُلبس سنوات. العلّاقة قبل المتجر.',
-    breakLine2: 'كل خيط يُنهى باليد، في القاهرة.'
+    breakLine2: ''
   });
 
   /* ---------------- state + helpers ---------------- */
@@ -1224,7 +1225,7 @@ const LAYOUT = 'grid';
     const band = (lead, rest, flip) => '<div class="band' + (flip ? ' band--flip' : '') + '">' +
       card(lead, { lead: true, eager: true }) + rest.map(s => card(s)).join('') + '</div>';
     const brk = (img, line) => '<div class="break"><img src="' + img + '" alt="" loading="lazy" decoding="async">' +
-      '<div class="break__in"><p>' + esc(line) + '</p></div></div>';
+      (line ? '<div class="break__in"><p>' + esc(line) + '</p></div>' : '') + '</div>';
     const wrap = h => '<div class="wrap">' + h + '</div>';
     return wrap(band('heavyweight-tee', ['linen-shirt', 'denim-shirt'])) +
       brk(IMG.lookbook, nl.breakLine1) +
@@ -1249,6 +1250,20 @@ const LAYOUT = 'grid';
       (lede ? '<p class="lede mt-24">' + esc(lede) + '</p>' : '') + '</div>';
   }
 
+  /* the one loud beat: full-bleed cloth, one line */
+  function moment() {
+    if (typeof MOMENT === 'undefined' || !MOMENT) return '';
+    const ar = state.lang === 'ar';
+    return '<section class="moment" aria-label="' + (ar ? 'القماش' : 'The cloth') + '">' +
+      '<img class="moment__img" src="' + IMG.moment + '" alt="" loading="lazy" decoding="async">' +
+      '<div class="moment__scrim"></div>' +
+      '<div class="moment__in">' +
+      '<span class="moment__kick">' + (ar ? 'من داخل القماش' : 'From inside the cloth') + '</span>' +
+      '<h2 class="display moment__line">' + (ar ? 'اقترب أكثر.' : 'Come closer.') + '</h2>' +
+      '<span class="moment__rule"></span>' +
+      '</div></section>';
+  }
+
   /* ---------------- views ---------------- */
   function viewHome() {
     const nl = T[state.lang];
@@ -1267,6 +1282,7 @@ const LAYOUT = 'grid';
       '</div>' +
       '<div class="hero__media"><img src="' + IMG.hero + '" alt="" fetchpriority="high" decoding="async"></div>' +
       '</section>' +
+      moment() +
 
       '<section class="lookbook">' +
       '<img src="' + IMG.lookbook + '" alt="" loading="lazy" decoding="async">' +
