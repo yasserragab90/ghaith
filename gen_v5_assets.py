@@ -2,7 +2,7 @@ import json, base64, io
 import numpy as np
 from PIL import Image, ImageFilter
 
-BG = np.array([242, 238, 226], dtype=np.float32)
+BG = np.array([243, 238, 226], dtype=np.float32)
 TW, TH = 4, 5
 
 def bbox(im):
@@ -38,15 +38,18 @@ def treat(uri, out_w=900, out_h=1125):
         canvas.paste(im, ((nw - w) // 2, 0))
     im = canvas.resize((out_w, out_h), Image.LANCZOS)
     a = np.asarray(im).astype(np.float32)
-    corner = np.median(np.concatenate([a[:8, :8].reshape(-1, 3), a[:8, -8:].reshape(-1, 3)]), axis=0)
-    gain = np.clip(BG / np.maximum(corner, 1.0), 0.90, 1.10)
-    a = np.clip(a * gain, 0, 255)
-    d = np.abs(a - np.array([243, 238, 226], dtype=np.float32)).sum(axis=2)
-    a[d < 7] = np.array([243, 238, 226], dtype=np.float32)
-    a = a.astype(np.uint8)
+    h, w, _ = a.shape
+    m = max(4, w // 40)
+    margins = np.concatenate([a[:, :m], a[:, -m:]], axis=1)
+    ref = np.median(margins, axis=1)
+    gain = np.clip(BG / np.maximum(ref, 1.0), 0.85, 1.18)
+    a = a * gain[:, None, :]
+    d = np.abs(a - BG).sum(axis=2)
+    a[d < 4] = BG
+    a = np.clip(a, 0, 255).astype(np.uint8)
     oi = Image.fromarray(a).filter(ImageFilter.UnsharpMask(radius=1.2, percent=42, threshold=3))
     buf = io.BytesIO()
-    oi.save(buf, 'JPEG', quality=86, optimize=True, progressive=True)
+    oi.save(buf, 'JPEG', quality=84, optimize=True, progressive=True)
     return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 src = json.load(open('art-v3.json'))

@@ -77,6 +77,30 @@ STATIC_MAIN = """<main id="view" tabindex="-1">
   <section class="wrap"><h2 class="display h2">قصة غيث</h2></section>
 </main>"""
 
+ALWAYS = [
+    # the hand-finishing claim, removed on his instruction
+    ("Each piece is cut in small runs and finished by hand. When a run ends, it ends,",
+     "Each piece is cut in small runs. When a run ends, it ends,"),
+    ("Seams, buttons and hems are finished by hand in small batches, and checked one piece at a time before they are packed.",
+     "Seams, buttons and hems are checked one piece at a time before they are packed."),
+    ("كل قطعة تُقص بكميات صغيرة وتُنهى باليد. وحين تنتهي الكمية تنتهي،",
+     "كل قطعة تُقص بكميات صغيرة. وحين تنتهي الكمية تنتهي،"),
+    ("الحواشي والأزرار والأطراف تُنهى باليد في دفعات صغيرة، وتُراجع قطعة قطعة قبل التغليف.",
+     "الحواشي والأزرار والأطراف تُراجع قطعة قطعة قبل التغليف."),
+    # Arabic, not a translation: the "kept in the line" clause
+    ("وتبقى في الخط ما دام القماش.", "وتبقى حتى ينتهي القماش."),
+    ("تبقى في الخط ما دام القماش.", "تبقى حتى ينتهي القماش."),
+    ("ونُبقي القطعة في الخط ما دام القماش", "ونُبقي القطعة حتى ينتهي القماش"),
+    ("كميات صغيرة، تُقص مرة، وتبقى", "كميات صغيرة، تُقصّ مرة واحدة، وتبقى"),
+    # the hero line, rewritten as Arabic rather than a translation
+    ("تسع قطع، تُقص مرة، وتبقى في الخط ما دام القماش.",
+     "تسع قطع، تُقصّ مرة واحدة، وتبقى حتى ينتهي القماش."),
+    ("تسع قطع، تُقص مرة، وتبقى حتى ينتهي القماش.",
+     "تسع قطع، تُقصّ مرة واحدة، وتبقى حتى ينتهي القماش."),
+    ("تسع قطع، تُقص مرة واحدة، وتبقى في الخط ما دام القماش.",
+     "تسع قطع، تُقصّ مرة واحدة، وتبقى حتى ينتهي القماش."),
+]
+
 AR_FIXES = [
     # 1. natural Arabic, not translated English
     ('توصيل مجاني للطلبات فوق ٢٠٠٠ ج.م · استبدال خلال ١٤ يوم · تأكيد الطلبات على واتساب',
@@ -155,6 +179,9 @@ html = f"""<!doctype html>
 </body>
 </html>
 """
+
+for _o, _n in ALWAYS:
+    html = html.replace(_o, _n)
 
 if VER in ('v3', 'v4', 'v5'):
     html = html.replace("sessionStorage.getItem('ghaith.lang') || 'en'", "sessionStorage.getItem('ghaith.lang') || 'ar'")
