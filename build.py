@@ -15,7 +15,9 @@ photos.setdefault('d-thread', data['photos']['j2'])
 photos.setdefault('d-stitch', data['photos']['story'])
 photos.setdefault('d-rack', data['photos']['j3'])
 if VER == 'v5':
-    photos['hero'] = json.load(open(f'{D}/art-v5.json'))['leather-jacket']['flat']
+    # the hero gets its own larger file so it stays sharp while the tiles stay light
+    photos['hero'] = 'data:image/jpeg;base64,' + __import__('base64').b64encode(
+        open(f'{D}/assets/hero-v5.jpg', 'rb').read()).decode()
 if VER == 'v4':
     photos['moment'] = 'data:image/jpeg;base64,' + __import__('base64').b64encode(
         open(f'{D}/assets/moment.jpg', 'rb').read()).decode()
