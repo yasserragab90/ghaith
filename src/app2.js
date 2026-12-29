@@ -298,7 +298,8 @@
   function viewContact() {
     const nl = T[state.lang];
     const rows = [
-      [nl.contactWa, '<a href="' + waLink(state.lang === 'ar' ? 'مرحبًا غيث، عندي استفسار.' : 'Hello GHAITH, I have a question.') + '" target="_blank" rel="noopener">' + BRAND.whatsappDisplay + '</a>' + ph()],
+      [nl.contactWa, '<a dir="ltr" href="' + waLink(state.lang === 'ar' ? 'مرحبًا غيث، عندي استفسار.' : 'Hello GHAITH, I have a question.') + '" target="_blank" rel="noopener">' + BRAND.whatsappDisplay + '</a>'],
+      [nl.contactPhone, '<a dir="ltr" href="tel:+' + BRAND.phone + '">' + BRAND.phoneDisplay + '</a>'],
       [nl.contactEmail, '<a href="mailto:' + BRAND.email + '">' + BRAND.email + '</a>' + ph()],
       [nl.contactIg, '<a href="' + BRAND.instagramUrl + '" target="_blank" rel="noopener">' + BRAND.instagram + '</a>' + ph()],
       [nl.contactAddress, BRAND.address + ph()]
@@ -314,7 +315,7 @@
       '<div class="field"><label for="cf-contact">' + esc(nl.formContact) + '</label><input id="cf-contact" required autocomplete="tel"></div>' +
       '<div class="field"><label for="cf-msg">' + esc(nl.formMsg) + '</label><textarea id="cf-msg" required></textarea></div>' +
       '<button class="btn btn--solid btn--wide" type="submit">' + esc(nl.formSend) + '</button>' +
-      '<div class="wa-note">' + t('waNote') + ' ' + BRAND.whatsappDisplay + (BRAND.placeholder ? ' · ' + t('placeholderTag') : '') + '</div>' +
+      '<div class="wa-note">' + t('waNote') + ' ' + BRAND.whatsappDisplay + '</div>' +
       '</form></div>' +
       '</div>';
   }

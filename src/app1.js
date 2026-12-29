@@ -3,8 +3,10 @@
 
   /* ---------------- brand + data ---------------- */
   const BRAND = {
-    whatsapp: '201000000000',
-    whatsappDisplay: '+20 100 000 0000',
+    whatsapp: '201066989850',
+    whatsappDisplay: '01066989850',
+    phone: '20111772719',
+    phoneDisplay: '01111772719',
     email: 'hello@ghaithbyay.example',
     instagram: '@ghaithbyay',
     instagramUrl: 'https://instagram.com/',
@@ -194,7 +196,7 @@
       '<div class="field"><label for="d-city">' + t('cityF') + '</label><input id="d-city" value="' + esc(state.details.city || '') + '" autocomplete="address-level2"></div>' +
       '<div class="field"><label for="d-note">' + t('noteF') + '</label><textarea id="d-note">' + esc(state.details.note || '') + '</textarea></div>' +
       '<button class="btn btn--solid btn--wide" id="d-send">' + t('sendWa') + '</button>' +
-      '<div class="wa-note">' + t('waNote') + ' ' + BRAND.whatsappDisplay + (BRAND.placeholder ? ' · ' + t('placeholderTag') : '') + '</div>' +
+      '<div class="wa-note">' + t('waNote') + ' ' + BRAND.whatsappDisplay + '</div>' +
       '<details class="preview"><summary>' + t('previewLabel') + '</summary><pre id="d-prev"></pre></details>';
 
     body.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {

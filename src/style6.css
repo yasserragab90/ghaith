@@ -1,0 +1,27 @@
+/* ============ v4: one loud beat ============ */
+.moment{position:relative;height:100svh;min-height:620px;max-height:1180px;overflow:hidden;
+  background:#15181c;isolation:isolate}
+.moment__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;z-index:-2}
+.moment__scrim{position:absolute;inset:0;z-index:-1}
+html[dir="rtl"] .moment__scrim{background:
+  linear-gradient(to left,rgba(15,17,20,.86) 0%,rgba(15,17,20,.62) 34%,rgba(15,17,20,.16) 68%,rgba(15,17,20,.02) 100%),
+  linear-gradient(to top,rgba(15,17,20,.55) 0%,rgba(15,17,20,0) 42%)}
+html[dir="ltr"] .moment__scrim{background:
+  linear-gradient(to right,rgba(15,17,20,.86) 0%,rgba(15,17,20,.62) 34%,rgba(15,17,20,.16) 68%,rgba(15,17,20,.02) 100%),
+  linear-gradient(to top,rgba(15,17,20,.55) 0%,rgba(15,17,20,0) 42%)}
+.moment__in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;
+  align-items:flex-end;padding:0 clamp(24px,7vw,120px);color:var(--ivory);text-align:end}
+.moment__kick{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.30em;
+  text-transform:uppercase;color:rgba(243,238,226,.72);margin-bottom:clamp(14px,1.8vw,26px)}
+.moment__line{font-size:clamp(58px,10.5vw,168px);line-height:1.06;letter-spacing:-.005em;
+  color:var(--ivory);margin:0;font-weight:400;text-shadow:0 2px 40px rgba(10,12,14,.35)}
+html[dir="rtl"] .moment__line{line-height:1.22;letter-spacing:0}
+.moment__rule{display:block;width:clamp(56px,6.5vw,110px);height:1px;background:rgba(243,238,226,.42);
+  margin-top:clamp(18px,2.2vw,34px)}
+@media(max-width:860px){
+  .moment{height:86svh;min-height:520px}
+  .moment__img{object-position:52% 50%}
+  .moment__in{padding:0 7vw}
+  .moment__line{font-size:clamp(46px,13vw,84px)}
+  .moment__kick{font-size:10px;letter-spacing:.24em}
+}

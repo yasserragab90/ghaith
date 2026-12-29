@@ -9,6 +9,10 @@ D = '/workspace/ghaith'
 data = json.load(open(f'{D}/data.json'))
 ART = 'art.json' if VER == 'v2' else ('art-v5.json' if SHARP else 'art-v3.json')
 art = json.load(open(f'{D}/{ART}'))
+HIDDEN = ('linen-shirt', 'heavyweight-tee')
+if VER == 'v6':
+    for _s in HIDDEN:
+        art.pop(_s, None)
 
 photos = dict(data['photos'])
 photos.setdefault('about-rack', data['photos']['lookbook'])
@@ -33,6 +37,8 @@ if SHARP:
         shutil.rmtree(imgdir)
     os.makedirs(imgdir)
     for fn in os.listdir(f'{D}/img-src/{GROUND}'):
+        if VER == 'v6' and fn.split('-')[0] in ('linen', 'heavyweight'):
+            continue
         shutil.copy(f'{D}/img-src/{GROUND}/{fn}', f'{imgdir}/{fn}')
     shutil.copytree(f'{D}/img-src/photos', f'{imgdir}/photos')
     # the page photographs are files of their own now, not inline data
@@ -94,9 +100,23 @@ html[dir="rtl"] .hero__wordmark .main{letter-spacing:.04em}
 html[dir="rtl"] .lookbook__line,html[dir="rtl"] .hero__line,html[dir="rtl"] .display{line-height:1.35}
 """
 
+if VER == 'v6':
+    css += """
+/* seven tiles in two columns: the last one sits centred, not hanging on the left */
+@media(min-width:901px){
+  .grid>.card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;
+    width:calc((100% - clamp(26px,3.2vw,60px))/2)}
+}
+"""
+
 body = open(f'{D}/src/body.html').read()
 js = '\n'.join(open(f'{D}/src/{f}').read() for f in ('app1.js', 'app2.js', 'app3.js'))
 js = "const LAYOUT = '" + LAYOUT + "';\nconst MOMENT = " + ('true' if VER == 'v4' else 'false') + ";\n" + js
+if VER == 'v6':
+    js = js.replace('const P = ', 'const P_ALL = ', 1)
+    js = js.replace('  const POSTS = ',
+                    "  const P = P_ALL.filter(function (p) { return %s.indexOf(p.slug) < 0; });\n"
+                    "  const POSTS = " % (list(HIDDEN),), 1)
 js = (js.replace('__PHOTOS__', json.dumps(photos))
         .replace('__ART__', json.dumps(art))
         .replace('__P__', P)
@@ -265,6 +285,14 @@ if VER in ('v3', 'v4', 'v5', 'v6', 'v7'):
         html = html.replace(old, new)
     if missed:
         print('WARNING: fixes not applied:', missed)
+
+if VER == 'v6':
+    for _a, _b in (
+            ('تسع قطع', 'سبع قطع'),
+            ('Nine pieces', 'Seven pieces'),
+            ('This is a placeholder. Replace it in the BRAND block at the top of the file.', ''),
+            ('هذه قيمة مبدئية. استبدلها في كتلة BRAND أعلى الملف.', '')):
+        html = html.replace(_a, _b)
 
 for line in ("breakLine2: 'Every seam is finished by hand, in Cairo.'",
              "breakLine2: 'كل خيط يُنهى باليد، في القاهرة.'"):

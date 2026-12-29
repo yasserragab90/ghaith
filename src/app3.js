@@ -15,7 +15,8 @@
       '<a class="mlink" href="#/contact">' + esc(nl.helpLinks.contact) + '<span>→</span></a>' +
       '<div class="mmenu-foot">' +
       '<a class="btn btn--solid btn--wide" href="' + waLink(state.lang === 'ar' ? 'مرحبًا غيث، عندي استفسار.' : 'Hello GHAITH, I have a question.') + '" target="_blank" rel="noopener">WhatsApp</a>' +
-      '<div class="row"><span class="small">' + esc(nl.contactWa) + '</span><span class="small">' + BRAND.whatsappDisplay + '</span></div>' +
+      '<div class="row"><span class="small">' + esc(nl.contactWa) + '</span><span class="small" dir="ltr">' + BRAND.whatsappDisplay + '</span></div>' +
+      '<div class="row"><span class="small">' + esc(nl.contactPhone) + '</span><span class="small" dir="ltr">' + BRAND.phoneDisplay + '</span></div>' +
       '<div class="row"><span class="small">' + esc(nl.langLabel) + '</span>' +
       '<span class="lang" role="group"><button data-lang="en" aria-pressed="' + (state.lang === 'en') + '">EN</button>' +
       '<button data-lang="ar" aria-pressed="' + (state.lang === 'ar') + '">ع</button></span></div>' +
@@ -32,7 +33,7 @@
       '<li><a href="' + h + '">' + esc(nl.infoLinks[k]) + '</a></li>').join('');
     $('#fCopy').textContent = nl.fCopy;
     $('#fCurrency').textContent = nl.currency;
-    $('#fContact').innerHTML = 'WhatsApp ' + BRAND.whatsappDisplay;
+    $('#fContact').innerHTML = esc(nl.contactWa) + ' <span dir="ltr">' + BRAND.whatsappDisplay + '</span><br>' + esc(nl.contactPhone) + ' <span dir="ltr">' + BRAND.phoneDisplay + '</span>';
     $('#footIg').href = BRAND.instagramUrl; $('#footFb').href = BRAND.facebookUrl;
     $('#footWa').href = waLink(state.lang === 'ar' ? 'مرحبًا غيث' : 'Hello GHAITH');
     $('#waFloat').href = waLink(state.lang === 'ar' ? 'مرحبًا غيث، عندي استفسار.' : 'Hello GHAITH, I have a question.');
