@@ -121,7 +121,9 @@ html[dir="rtl"] .nav{letter-spacing:.04em}
 .nav a{padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
 .nav a:hover,.nav a[aria-current]{border-color:var(--ink)}
 .actions{display:flex;align-items:center;justify-content:flex-end;gap:6px}
-.icon-btn{width:42px;height:42px;display:grid;place-items:center;position:relative;color:var(--ink)}
+/* a thumb needs 44px on the short side: 48 with a negative margin, so the icon does not move */
+.icon-btn{width:48px;height:48px;margin:-3px;display:grid;place-items:center;position:relative;color:var(--ink)}
+
 .icon-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn:hover{color:var(--olive)}
 .count{position:absolute;top:3px;inset-inline-end:1px;min-width:16px;height:16px;border-radius:9px;
@@ -359,7 +361,7 @@ html[dir="rtl"] .card__meta{letter-spacing:.03em}
 .drawer{position:fixed;top:0;inset-inline-end:0;bottom:0;width:min(440px,100%);z-index:85;background:var(--ivory);
   display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s var(--ease);visibility:hidden}
 html[dir="rtl"] .drawer{transform:translateX(-102%)}
-.drawer[data-open="true"]{transform:none;visibility:visible}
+.drawer[data-open="true"],html[dir="rtl"] .drawer[data-open="true"]{transform:none;visibility:visible}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
 .drawer-head h2{font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:.02em}
 .drawer-body{flex:1;overflow:auto;padding:20px 22px}
@@ -1787,7 +1789,6 @@ const MOMENT = false;
 
 </script>
 <script>
-/* preview only: these four are not products yet, so the cards must not open a page */
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a.card');
   if (a && /set-(grey|black|maroon|rack)/.test(a.getAttribute('href') || '')) e.preventDefault();

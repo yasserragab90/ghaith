@@ -86,7 +86,7 @@
 .drawer{position:fixed;top:0;inset-inline-end:0;bottom:0;width:min(440px,100%);z-index:85;background:var(--ivory);
   display:flex;flex-direction:column;transform:translateX(102%);transition:transform .45s var(--ease);visibility:hidden}
 html[dir="rtl"] .drawer{transform:translateX(-102%)}
-.drawer[data-open="true"]{transform:none;visibility:visible}
+.drawer[data-open="true"],html[dir="rtl"] .drawer[data-open="true"]{transform:none;visibility:visible}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
 .drawer-head h2{font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:.02em}
 .drawer-body{flex:1;overflow:auto;padding:20px 22px}
