@@ -114,7 +114,7 @@
 
       '<section class="section section--tight"><div class="wrap">' +
       '<div class="cats">' +
-      ['women', 'men', 'kids'].map(c => '<a class="cat" href="#/collection/' + c + '">' +
+      ['women', 'men', 'kids'].map(c => '<a class="cat cat--' + c + '" href="#/collection/' + c + '">' +
         '<h3>' + esc(nl.nav[c]) + '</h3><span>' + counts(c) + ' ' + esc(nl.catCount) + '</span></a>').join('') +
       '</div></div></section>' +
 

@@ -126,6 +126,17 @@
 
   const waLink = text => 'https://wa.me/' + BRAND.whatsapp + '?text=' + encodeURIComponent(text);
 
+  /* a blocked window used to lose the order silently: open one first, and
+     count it as opened only if the browser actually handed us a window */
+  function openWa(url) {
+    let w = null;
+    try { w = window.open('about:blank', '_blank'); } catch (e) { w = null; }
+    if (!w) return false;
+    try { w.opener = null; } catch (e) {}
+    try { w.location.replace(url); } catch (e) { return false; }
+    return true;
+  }
+
   function orderMessage() {
     const lines = [];
     const ar = state.lang === 'ar';
@@ -196,6 +207,7 @@
       '<div class="field"><label for="d-city">' + t('cityF') + '</label><input id="d-city" value="' + esc(state.details.city || '') + '" autocomplete="address-level2"></div>' +
       '<div class="field"><label for="d-note">' + t('noteF') + '</label><textarea id="d-note">' + esc(state.details.note || '') + '</textarea></div>' +
       '<button class="btn btn--solid btn--wide" id="d-send">' + t('sendWa') + '</button>' +
+      '<div class="wa-fail" id="d-fail" data-open="false"></div>' +
       '<div class="wa-note">' + t('waNote') + ' ' + BRAND.whatsappDisplay + '</div>' +
       '<details class="preview"><summary>' + t('previewLabel') + '</summary><pre id="d-prev"></pre></details>';
 
@@ -220,6 +232,22 @@
       };
       save();
       if (!state.details.name || !state.details.phone) { toast(t('errName')); fields.name.focus(); return; }
-      window.open(waLink(orderMessage()), '_blank', 'noopener');
+      const url = waLink(orderMessage());
+      const ar = state.lang === 'ar';
+      const fail = $('#d-fail');
+      if (!openWa(url)) {
+        /* the order is not lost: the list stays as it is and the customer gets
+           a link to tap instead of a window the browser refused to open */
+        fail.innerHTML = esc(ar ? 'واتساب لم يفتح. قائمتك كما هي، ولم يُفقد شيء.'
+          : 'WhatsApp did not open. Your list is unchanged, and nothing was lost.') +
+          '<a href="' + esc(url) + '" target="_blank" rel="noopener">' +
+          esc(ar ? 'اضغط هنا لفتح المحادثة' : 'Tap here to open the chat') + '</a>';
+        fail.dataset.open = 'true';
+        return;
+      }
+      fail.dataset.open = 'false';
+      state.items = [];
+      save(); paintCount(); renderDrawer(); closeDrawer();
+      toast(ar ? 'أرسل الرسالة في واتساب' : 'Send the message in WhatsApp');
     });
   }

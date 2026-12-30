@@ -1,0 +1,94 @@
+/* =====================================================================
+   v9 - the chrome from his demo, on our catalogue
+   The header carries the language toggle and the cart at one end with
+   the nav between them; the category strip becomes colour blocks; the
+   rhythm and the type are tighter than v6.
+   ===================================================================== */
+:root{--head:64px}
+
+/* ---------- header ---------- */
+.header{background:rgba(243,238,226,.97)}
+.header-in{height:var(--head);gap:16px}
+.logo .mark{width:32px;height:32px}
+.wordmark .main{font-size:20px;letter-spacing:.12em;text-indent:.12em}
+.wordmark .sub{font-size:7px;letter-spacing:.38em;margin-top:4px;text-indent:.38em}
+.nav{gap:clamp(18px,2.6vw,38px);font-size:13px;font-weight:600;letter-spacing:0;
+  text-transform:none;color:#4A4741}
+html[dir="rtl"] .nav{letter-spacing:0}
+.nav a{border-bottom:0;padding:4px 0}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--ink);border-bottom:1px solid var(--ink)}
+.actions{gap:8px}
+.count[hidden]{display:none}
+.header .lang{display:inline-flex;gap:2px;border:1px solid var(--line);padding:2px}
+.header .lang button{padding:6px 9px;font-size:10px;letter-spacing:.06em;line-height:1;color:var(--muted)}
+.header .lang button[aria-pressed="true"]{background:var(--ink);color:var(--ivory)}
+@media(max-width:860px){
+  :root{--head:58px}
+  .header-in{grid-template-columns:auto 1fr auto;gap:10px}
+  .header .lang button{padding:6px 8px}
+  .wordmark .main{font-size:18px;letter-spacing:.1em;text-indent:.1em}
+  .wordmark .sub{font-size:6.5px;letter-spacing:.34em;text-indent:.34em}
+}
+
+/* ---------- type + rhythm: tighter, a little more weight ---------- */
+body{line-height:1.55}
+.display{font-weight:500;line-height:1.0}
+.h1{font-size:clamp(30px,4.2vw,56px)}
+.h2{font-size:clamp(24px,2.9vw,40px)}
+.h3{font-size:clamp(18px,2vw,25px)}
+.eyebrow{font-size:11px;letter-spacing:.2em;font-weight:700;color:#4F5A3A}
+html[dir="rtl"] .eyebrow{letter-spacing:.08em}
+.lede{font-size:clamp(15px,1.3vw,17px);line-height:1.7}
+.section{padding:clamp(40px,5vw,76px) 0}
+.section--tight{padding-top:0}
+.story{padding:clamp(44px,5.4vw,84px) 0}
+.news{padding:clamp(44px,5.4vw,84px) var(--pad)}
+.lookbook{min-height:76svh}
+.footer{padding:clamp(40px,4.6vw,68px) 0 22px}
+.sec-head h2{margin-top:10px}
+
+/* ---------- product grid ---------- */
+@media(min-width:901px){
+  .grid{gap:clamp(30px,3.2vw,60px) clamp(18px,2.2vw,38px);padding:0 clamp(0px,1.5vw,28px)}
+}
+.card__name{font-size:clamp(19px,1.5vw,24px)}
+.card__meta{margin-top:7px}
+.card__price{margin-top:7px}
+
+/* ---------- the category strip, as colour blocks ---------- */
+.cats{grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.1vw,14px);border-top:0}
+.cat{position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+  aspect-ratio:4/5;padding:clamp(14px,1.8vw,22px);border:0;background:var(--olive);
+  color:var(--ivory);transition:filter .35s var(--ease)}
+.cat--men{background:var(--olive)}
+.cat--women{background:var(--champagne);color:var(--ink)}
+.cat--kids{background:var(--charcoal)}
+.cat h3{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.2vw,30px);letter-spacing:.02em;line-height:1}
+.cat span{margin-top:8px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  opacity:.72;color:inherit;transition:none}
+.cat:hover{filter:brightness(.9)}
+.cat:hover span{color:inherit}
+@media(max-width:640px){
+  .cats{gap:6px}
+  .cat{padding:11px;aspect-ratio:3/4}
+  .cat h3{font-size:17px}
+  .cat span{font-size:9px;letter-spacing:.08em;margin-top:5px}
+}
+
+/* ---------- the drawer ---------- */
+.drawer{width:min(420px,100%)}
+.drawer-head{padding:14px 18px}
+.drawer-head h2{font-size:18px}
+.drawer-body{padding:16px 18px}
+.drawer-foot{padding:14px 18px 18px}
+.ci{grid-template-columns:56px 1fr auto;gap:12px;padding-bottom:14px;margin-bottom:14px}
+.ci-qty button{width:30px;height:30px}
+.ci-qty span{min-width:22px;font-size:12px}
+.sum-row.total{font-size:13px;letter-spacing:.06em;text-transform:none}
+.field{margin-bottom:10px}
+.field input,.field textarea{padding:10px 11px;font-size:13.5px}
+.drawer-foot .btn{min-height:48px}
+.wa-fail{display:none;margin-top:10px;padding:11px 12px;border:1px solid rgba(43,43,45,.3);
+  background:var(--ivory-2);font-size:12.5px;line-height:1.75}
+.wa-fail[data-open="true"]{display:block}
+.wa-fail a{display:inline-block;margin-top:7px;font-weight:600;border-bottom:1px solid currentColor}

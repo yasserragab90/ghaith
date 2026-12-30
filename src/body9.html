@@ -1,0 +1,99 @@
+<a class="sr" href="#view">Skip to content</a>
+
+<header class="header">
+  <div class="wrap header-in">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mmenu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+      <a href="#/" class="logo" aria-label="GHAITH BY A&amp;Y, home">
+        <svg class="mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square" aria-hidden="true">
+          <path d="M 79.5 21.5 A 41 41 0 1 0 79.5 78.5"/><path d="M 70.9 29.8 A 29 29 0 1 0 70.9 70.2"/><line x1="73" y1="50" x2="46" y2="50"/>
+        </svg>
+        <span class="wordmark"><span class="main">GHAITH</span><span class="sub">BY A&amp;Y</span></span>
+      </a>
+    </div>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <div class="actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true">EN</button>
+        <button data-lang="ar" aria-pressed="false">ع</button>
+      </div>
+      <button class="icon-btn" id="cartBtn" aria-label="Enquiry list" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="count" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" data-open="false" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mmenu-top">
+    <span class="wordmark"><span class="main" style="font-size:18px">GHAITH</span><span class="sub">BY A&amp;Y</span></span>
+    <button class="icon-btn" id="menuClose" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="mmenu-body" id="mmenuBody"></div>
+</div>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#/" class="logo" aria-label="GHAITH BY A&amp;Y">
+          <svg class="mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square" aria-hidden="true">
+            <path d="M 79.5 21.5 A 41 41 0 1 0 79.5 78.5"/><path d="M 70.9 29.8 A 29 29 0 1 0 70.9 70.2"/><line x1="73" y1="50" x2="46" y2="50"/>
+          </svg>
+          <span class="wordmark"><span class="main">GHAITH</span><span class="sub">BY A&amp;Y</span></span>
+        </a>
+        <p class="tagline" id="footTagline"></p>
+        <div class="socials">
+          <a href="#" class="social" id="footIg" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social" id="footFb" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="social wa" id="footWa" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div><h4 id="fShop"></h4><ul id="fShopList"></ul></div>
+      <div><h4 id="fHelp"></h4><ul id="fHelpList"></ul></div>
+      <div><h4 id="fInfo"></h4><ul id="fInfoList"></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span id="fCopy"></span>
+      <div class="utility">
+        <span class="currency" id="fCurrency">Egypt · EGP</span>
+        <div class="lang" role="group" aria-label="Language">
+          <button data-lang="en" aria-pressed="true">EN</button>
+          <button data-lang="ar" aria-pressed="false">ع</button>
+        </div>
+        <span id="fContact"></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3"/></svg>
+</a>
+
+<div class="scrim" id="scrim" data-open="false"></div>
+<aside class="drawer" id="drawer" data-open="false" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Enquiry list</h2>
+    <button class="icon-btn" id="drawerClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-open="false"></div>
