@@ -68,10 +68,21 @@ def strip_decl(src, name):
     return s
 
 
+
+def _latin_commas(src):
+    """an English string that picked up the Arabic comma gets the Latin one"""
+    def fix(m):
+        body = m.group(1)
+        if '\u060c' in body and not re.search(r'[\u0621-\u064A]', body):
+            return "'" + body.replace('\u060c', ',') + "'"
+        return m.group(0)
+    return re.sub(r"'([^']*)'", fix, src)
+
 P = strip_decl(data['P'], 'P')
 POSTS = strip_decl(data['POSTS'], 'POSTS')
 SIZES = strip_decl(data['SIZES'], 'SIZE_TABLES')
 T = strip_decl(data['T'], 'T')
+P, POSTS, T = _latin_commas(P), _latin_commas(POSTS), _latin_commas(T)
 
 css_files = ['style.css', 'style2.css', 'style3.css', 'style4.css']
 if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9'):

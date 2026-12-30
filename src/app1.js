@@ -156,6 +156,12 @@
     return lines.join('\n');
   }
 
+  function waBlockedMsg() {
+    return state.lang === 'ar'
+      ? 'لم يفتح واتساب. راسلنا على ' + BRAND.whatsappDisplay + ' أو اضغط زر واتساب بالأسفل.'
+      : 'WhatsApp did not open. Write to us on ' + BRAND.whatsappDisplay + ' or use the WhatsApp button below.';
+  }
+
   /* ---------------- drawer ---------------- */
   let lastFocus = null;
   function openDrawer() {

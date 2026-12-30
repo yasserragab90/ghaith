@@ -565,12 +565,13 @@ html[dir="rtl"] .nav{letter-spacing:0}
 .actions{gap:8px}
 .count[hidden]{display:none}
 .header .lang{display:inline-flex;gap:2px;border:1px solid var(--line);padding:2px}
-.header .lang button{padding:6px 9px;font-size:10px;letter-spacing:.06em;line-height:1;color:var(--muted)}
+.header .lang button{min-width:36px;min-height:40px;padding:0 10px;display:grid;place-items:center;
+  font-size:10px;letter-spacing:.06em;line-height:1;color:var(--muted)}
 .header .lang button[aria-pressed="true"]{background:var(--ink);color:var(--ivory)}
 @media(max-width:860px){
   :root{--head:58px}
   .header-in{grid-template-columns:auto 1fr auto;gap:10px}
-  .header .lang button{padding:6px 8px}
+  .header .lang button{min-width:34px;min-height:38px;padding:0 8px}
   .wordmark .main{font-size:18px;letter-spacing:.1em;text-indent:.1em}
   .wordmark .sub{font-size:6.5px;letter-spacing:.34em;text-indent:.34em}
 }
@@ -869,7 +870,7 @@ const MOMENT = false;
          ar:'معتدل في الجسم بطرف مستقيم. خذ مقاسك المعتاد.'} },
 
   { slug:'field-shirt', cat:'men', badge:'new', price:1650, old:null, hex:'#4A4E33',
-    name:{en:'Field Shirt، Olive', ar:'قميص ميداني، زيتوني'}, colour:{en:'Olive', ar:'زيتوني'},
+    name:{en:'Field Shirt, Olive', ar:'قميص ميداني، زيتوني'}, colour:{en:'Olive', ar:'زيتوني'},
     sizes:['S','M','L','XL'], imgs:['p-fieldshirt','d-drape','d-stitch','d-thread'],
     short:{en:'An overshirt in olive cotton twill, cut to layer over a tee or a knit. Deep pockets, matte finish.',
            ar:'قميص خارجي من تويل قطني زيتوني، مقصوص ليُلبس فوق تيشيرت أو تريكو. جيوب عميقة وملمس مطفي.'},
@@ -881,7 +882,7 @@ const MOMENT = false;
          ar:'واسع، مصنوع للطبقات. إن لبسته وحده كقميص، خذ مقاسًا أصغر.'} },
 
   { slug:'wool-knit', cat:'women', badge:null, price:1650, old:null, hex:'#D9CDB4',
-    name:{en:'Wool Knit، Beige', ar:'تريكو صوف، بيج'}, colour:{en:'Beige', ar:'بيج'},
+    name:{en:'Wool Knit, Beige', ar:'تريكو صوف، بيج'}, colour:{en:'Beige', ar:'بيج'},
     sizes:['XS','S','M','L'], imgs:['p-woolknit','d-yarn','d-thread','d-drape'],
     short:{en:'A soft wool knit with a wide neck and a generous sleeve. Warm without weight.',
            ar:'تريكو صوف ناعم برقبة واسعة وكم واسع. دافئ بلا ثقل.'},
@@ -893,7 +894,7 @@ const MOMENT = false;
          ar:'واسع بكتف منخفض. خذ مقاسك المعتاد.'} },
 
   { slug:'rib-knit', cat:'women', badge:null, price:1450, old:null, hex:'#B49A78',
-    name:{en:'Rib Knit، Camel', ar:'تريكو مضلع، جملي'}, colour:{en:'Camel', ar:'جملي'},
+    name:{en:'Rib Knit, Camel', ar:'تريكو مضلع، جملي'}, colour:{en:'Camel', ar:'جملي'},
     sizes:['XS','S','M','L'], imgs:['p-ribknit','d-yarn','d-thread','d-drape'],
     short:{en:'A fine rib knit that follows the body without gripping it. Made to be the layer you reach for first.',
            ar:'تريكو مضلع ناعم يتبع الجسم دون أن يشدّه. الطبقة التي تمتدّ إليها أولًا.'},
@@ -917,7 +918,7 @@ const MOMENT = false;
          ar:'مستقيم على الساق بوسط مرتفع. خذ مقاس وسطك المعتاد.'} },
 
   { slug:'leather-jacket', cat:'men', badge:null, price:3400, old:null, hex:'#1A1A1A',
-    name:{en:'Leather Jacket، Black', ar:'جاكيت جلد، أسود'}, colour:{en:'Black', ar:'أسود'},
+    name:{en:'Leather Jacket, Black', ar:'جاكيت جلد، أسود'}, colour:{en:'Black', ar:'أسود'},
     sizes:['S','M','L','XL'], imgs:['p-leather','d-lines','d-stitch','d-rack'],
     short:{en:'A clean moto jacket in black leather, stripped of hardware. It should look better in ten years than it does today.',
            ar:'جاكيت جلد أسود بقصة دراجة، بلا زخارف معدنية. يجب أن يبدو أفضل بعد عشر سنوات مما هو اليوم.'},
@@ -929,7 +930,7 @@ const MOMENT = false;
          ar:'قريب على الكتفين مع مساحة لتريكو تحته. خذ مقاسك المعتاد.'} },
 
   { slug:'little-knit', cat:'kids', badge:'new', price:550, old:null, hex:'#E4DAC8',
-    name:{en:'Little Knit، Oat', ar:'تريكو صغير، شوفاني'}, colour:{en:'Oat', ar:'شوفاني'},
+    name:{en:'Little Knit, Oat', ar:'تريكو صغير، شوفاني'}, colour:{en:'Oat', ar:'شوفاني'},
     sizes:['2-3Y','4-5Y','6-7Y','8-9Y'], imgs:['p-littleknit','d-yarn','d-thread','d-rack'],
     short:{en:'The same wool we use for the grown-up knits, in a small size. Soft, warm, and made to be handed down.',
            ar:'نفس الصوف الذي نستخدمه في التريكو الكبير، بمقاس صغير. ناعم ودافئ ومصنوع ليُورَّث.'},
@@ -1270,6 +1271,12 @@ const MOMENT = false;
     if (state.details.city) lines.push((ar ? 'المدينة: ' : 'City: ') + state.details.city);
     if (state.details.note) lines.push((ar ? 'ملاحظة: ' : 'Note: ') + state.details.note);
     return lines.join('\n');
+  }
+
+  function waBlockedMsg() {
+    return state.lang === 'ar'
+      ? 'لم يفتح واتساب. راسلنا على ' + BRAND.whatsappDisplay + ' أو اضغط زر واتساب بالأسفل.'
+      : 'WhatsApp did not open. Write to us on ' + BRAND.whatsappDisplay + ' or use the WhatsApp button below.';
   }
 
   /* ---------------- drawer ---------------- */
@@ -1812,7 +1819,12 @@ const MOMENT = false;
       }
       case 'about': html = viewAbout(); title = T[state.lang].nav.about + ' | GHAITH'; break;
       case 'sizes': html = viewSizes(); title = T[state.lang].sizesTitle + ' | GHAITH'; break;
-      case 'journal': html = parts[1] ? viewPost(parts[1]) : viewJournal(); title = T[state.lang].nav.journal + ' | GHAITH'; break;
+      case 'journal': {
+        const post = parts[1] ? POSTS.filter(x => x.slug === parts[1])[0] : null;
+        html = parts[1] ? viewPost(parts[1]) : viewJournal();
+        title = (post ? L(post.title) : T[state.lang].nav.journal) + ' | GHAITH';
+        break;
+      }
       case 'contact': html = viewContact(); title = T[state.lang].contactTitle + ' | GHAITH'; break;
       case 'policies': html = viewPolicies(); title = T[state.lang].policiesTitle + ' | GHAITH'; break;
       default: html = viewHome();
@@ -1840,7 +1852,7 @@ const MOMENT = false;
       const msg = state.lang === 'ar'
         ? 'مرحبًا غيث، أضفني إلى قائمة العلامة. بريدي: ' + email
         : 'Hello GHAITH, please add me to the list. My email: ' + email;
-      window.open(waLink(msg), '_blank', 'noopener');
+      if (!openWa(waLink(msg))) toast(waBlockedMsg());
     });
 
     const cf = $('#contactForm');
@@ -1851,7 +1863,7 @@ const MOMENT = false;
       const body = state.lang === 'ar'
         ? 'مرحبًا غيث،\nالاسم: ' + name + '\nللتواصل: ' + contact + '\n\n' + msg
         : 'Hello GHAITH,\nName: ' + name + '\nContact: ' + contact + '\n\n' + msg;
-      window.open(waLink(body), '_blank', 'noopener');
+      if (!openWa(waLink(body))) toast(waBlockedMsg());
     });
 
     const path = location.hash || '#/';

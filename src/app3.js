@@ -100,7 +100,12 @@
       }
       case 'about': html = viewAbout(); title = T[state.lang].nav.about + ' | GHAITH'; break;
       case 'sizes': html = viewSizes(); title = T[state.lang].sizesTitle + ' | GHAITH'; break;
-      case 'journal': html = parts[1] ? viewPost(parts[1]) : viewJournal(); title = T[state.lang].nav.journal + ' | GHAITH'; break;
+      case 'journal': {
+        const post = parts[1] ? POSTS.filter(x => x.slug === parts[1])[0] : null;
+        html = parts[1] ? viewPost(parts[1]) : viewJournal();
+        title = (post ? L(post.title) : T[state.lang].nav.journal) + ' | GHAITH';
+        break;
+      }
       case 'contact': html = viewContact(); title = T[state.lang].contactTitle + ' | GHAITH'; break;
       case 'policies': html = viewPolicies(); title = T[state.lang].policiesTitle + ' | GHAITH'; break;
       default: html = viewHome();
@@ -128,7 +133,7 @@
       const msg = state.lang === 'ar'
         ? 'مرحبًا غيث، أضفني إلى قائمة العلامة. بريدي: ' + email
         : 'Hello GHAITH, please add me to the list. My email: ' + email;
-      window.open(waLink(msg), '_blank', 'noopener');
+      if (!openWa(waLink(msg))) toast(waBlockedMsg());
     });
 
     const cf = $('#contactForm');
@@ -139,7 +144,7 @@
       const body = state.lang === 'ar'
         ? 'مرحبًا غيث،\nالاسم: ' + name + '\nللتواصل: ' + contact + '\n\n' + msg
         : 'Hello GHAITH,\nName: ' + name + '\nContact: ' + contact + '\n\n' + msg;
-      window.open(waLink(body), '_blank', 'noopener');
+      if (!openWa(waLink(body))) toast(waBlockedMsg());
     });
 
     const path = location.hash || '#/';

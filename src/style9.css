@@ -20,12 +20,13 @@ html[dir="rtl"] .nav{letter-spacing:0}
 .actions{gap:8px}
 .count[hidden]{display:none}
 .header .lang{display:inline-flex;gap:2px;border:1px solid var(--line);padding:2px}
-.header .lang button{padding:6px 9px;font-size:10px;letter-spacing:.06em;line-height:1;color:var(--muted)}
+.header .lang button{min-width:36px;min-height:40px;padding:0 10px;display:grid;place-items:center;
+  font-size:10px;letter-spacing:.06em;line-height:1;color:var(--muted)}
 .header .lang button[aria-pressed="true"]{background:var(--ink);color:var(--ivory)}
 @media(max-width:860px){
   :root{--head:58px}
   .header-in{grid-template-columns:auto 1fr auto;gap:10px}
-  .header .lang button{padding:6px 8px}
+  .header .lang button{min-width:34px;min-height:38px;padding:0 8px}
   .wordmark .main{font-size:18px;letter-spacing:.1em;text-indent:.1em}
   .wordmark .sub{font-size:6.5px;letter-spacing:.34em;text-indent:.34em}
 }
