@@ -1,16 +1,16 @@
 import json, re, os, sys
 
 VER = sys.argv[1] if len(sys.argv) > 1 else 'v2'
-SHARP = VER in ('v5', 'v6', 'v7', 'v9')
-GROUND = 'deep' if VER in ('v6', 'v9') else 'ivory'
-LAYOUT = 'grid' if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9') else 'bands'
+SHARP = VER in ('v5', 'v6', 'v7', 'v9', 'v10')
+GROUND = 'deep' if VER in ('v6', 'v9', 'v10') else 'ivory'
+LAYOUT = 'grid' if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9', 'v10') else 'bands'
 
 D = '/workspace/ghaith'
 data = json.load(open(f'{D}/data.json'))
 ART = 'art.json' if VER == 'v2' else ('art-v5.json' if SHARP else 'art-v3.json')
 art = json.load(open(f'{D}/{ART}'))
 HIDDEN = ('linen-shirt', 'heavyweight-tee')
-if VER in ('v6', 'v9'):
+if VER in ('v6', 'v9', 'v10'):
     for _s in HIDDEN:
         art.pop(_s, None)
 
@@ -37,7 +37,7 @@ if SHARP:
         shutil.rmtree(imgdir)
     os.makedirs(imgdir)
     for fn in os.listdir(f'{D}/img-src/{GROUND}'):
-        if VER in ('v6', 'v9') and fn.split('-')[0] in ('linen', 'heavyweight'):
+        if VER in ('v6', 'v9', 'v10') and fn.split('-')[0] in ('linen', 'heavyweight'):
             continue
         shutil.copy(f'{D}/img-src/{GROUND}/{fn}', f'{imgdir}/{fn}')
     shutil.copytree(f'{D}/img-src/photos', f'{imgdir}/photos')
@@ -85,12 +85,14 @@ T = strip_decl(data['T'], 'T')
 P, POSTS, T = _latin_commas(P), _latin_commas(POSTS), _latin_commas(T)
 
 css_files = ['style.css', 'style2.css', 'style3.css', 'style4.css']
-if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9'):
+if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9', 'v10'):
     css_files.append('style5.css')
-if VER == 'v9':
+if VER in ('v9', 'v10'):
     css_files.append('style9.css')
 if SHARP:
     css_files.append('style7.css')
+if VER == 'v10':
+    css_files.append('style10.css')
 if VER == 'v4':
     css_files.append('style6.css')
 css = '\n'.join(open(f'{D}/src/{f}').read() for f in css_files)
@@ -122,10 +124,10 @@ if VER in ('v6', 'v9'):
 }
 """
 
-body = open(f'{D}/src/body9.html' if VER == 'v9' else f'{D}/src/body.html').read()
+body = open(f'{D}/src/body9.html' if VER in ('v9', 'v10') else f'{D}/src/body.html').read()
 js = '\n'.join(open(f'{D}/src/{f}').read() for f in ('app1.js', 'app2.js', 'app3.js'))
 js = "const LAYOUT = '" + LAYOUT + "';\nconst MOMENT = " + ('true' if VER == 'v4' else 'false') + ";\n" + js
-if VER in ('v6', 'v9'):
+if VER in ('v6', 'v9', 'v10'):
     js = js.replace('const P = ', 'const P_ALL = ', 1)
     js = js.replace('  const POSTS = ',
                     "  const P = P_ALL.filter(function (p) { return %s.indexOf(p.slug) < 0; });\n"
@@ -155,7 +157,7 @@ js = ("const SRCSET = " + json.dumps(SRCSET) + ";\n"
       "window.addEventListener('load', lazyScan);\n"
       "new MutationObserver(lazyScan).observe(document.documentElement,{childList:true,subtree:true});\n") + js
 
-LANG_ATTR = 'lang="ar" dir="rtl"' if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9') else 'lang="en" dir="ltr"'
+LANG_ATTR = 'lang="ar" dir="rtl"' if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9', 'v10') else 'lang="en" dir="ltr"'
 
 STATIC_MAIN = """<main id="view" tabindex="-1">
   <section class="wrap page-head">
@@ -242,7 +244,7 @@ AR_FIXES = [
     ('تريكو مضلع، كامل', 'تريكو مضلع، جملي'),
 ]
 
-BODY = body.replace('<main id="view" tabindex="-1"></main>', STATIC_MAIN) if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9') else body
+BODY = body.replace('<main id="view" tabindex="-1"></main>', STATIC_MAIN) if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9', 'v10') else body
 
 html = f"""<!doctype html>
 <html {LANG_ATTR}>
@@ -289,7 +291,7 @@ if SHARP:
         return 'url(fonts/%s)' % name
     html = re.sub(r'url\(data:font/woff2;base64,([A-Za-z0-9+/=]+)\)', _font, html)
 
-if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9'):
+if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9', 'v10'):
     html = html.replace("sessionStorage.getItem('ghaith.lang') || 'en'", "sessionStorage.getItem('ghaith.lang') || 'ar'")
     missed = []
     for old, new in AR_FIXES:
@@ -299,7 +301,7 @@ if VER in ('v3', 'v4', 'v5', 'v6', 'v7', 'v9'):
     if missed:
         print('WARNING: fixes not applied:', missed)
 
-if VER in ('v6', 'v9'):
+if VER in ('v6', 'v9', 'v10'):
     for _a, _b in (
             ('تسع قطع', 'سبع قطع'),
             ('Nine pieces', 'Seven pieces'),
