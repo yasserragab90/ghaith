@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yasserragab90.github.io/ghaith/sitemap.xml

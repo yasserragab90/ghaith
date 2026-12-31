@@ -598,14 +598,23 @@ function ss(u){ return SRCSET[u] || ''; }
     whatsappDisplay: '01066989850',
     phone: '201111772719',
     phoneDisplay: '01111772719',
-    email: 'hello@ghaithbyay.example',
+    email: 'yasserragab271@gmail.com',
     instagram: '@ghaithbyay',
     instagramUrl: 'https://instagram.com/',
     facebookUrl: 'https://facebook.com/',
-    address: 'Cairo, Egypt',
-    addressAr: 'القاهرة، مصر',
-    placeholder: true
+    address: 'Mariouteya, Haram, Saqqara Tourist Road',
+    addressAr: 'المريوطية، الهرم، طريق سقارة السياحي',
+    /* the landmark he is checking ("خلف معرض ...") goes here, in both languages,
+       once he confirms the showroom name: type it in and it appears after the
+       street, with nothing else to change. Empty means it does not show. */
+    landmark: '',
+    landmarkAr: '',
+    placeholder: false
   };
+  /* the atelier address, Instagram and Facebook are hidden until he sends the
+     real ones: a row that leads nowhere is worse than no row. Put true here and
+     the row comes back, with its link, everywhere it appears. */
+  const SHOW = { instagram: false, facebook: false, address: true };
   const IMG = {"hero": "img/hero-1000.jpg", "lookbook": "img/photos/about2.webp", "story": "img/photos/story.webp", "j1": "img/photos/j1.webp", "j2": "img/photos/about1.webp", "j3": "img/photos/j3.webp", "about1": "img/photos/about1.webp", "about2": "img/photos/about2.webp", "about-rack": "img/photos/about2.webp", "d-yarn": "img/photos/j1.webp", "d-thread": "img/photos/about1.webp", "d-stitch": "img/photos/story.webp", "d-rack": "img/photos/j3.webp"};
   const ART = {"denim-shirt": {"flat": "img/denim-shirt-900.jpg", "alt": "img/denim-shirt-alt-900.jpg"}, "field-shirt": {"flat": "img/field-shirt-900.jpg", "alt": "img/field-shirt-alt-900.jpg"}, "wool-knit": {"flat": "img/wool-knit-900.jpg", "alt": "img/wool-knit-alt-900.jpg"}, "rib-knit": {"flat": "img/rib-knit-900.jpg", "alt": "img/rib-knit-alt-900.jpg"}, "straight-denim": {"flat": "img/straight-denim-900.jpg", "alt": "img/straight-denim-alt-900.jpg"}, "leather-jacket": {"flat": "img/leather-jacket-900.jpg", "alt": "img/leather-jacket-alt-900.jpg"}, "little-knit": {"flat": "img/little-knit-900.jpg", "alt": "img/little-knit-alt-900.jpg"}};
   const P_ALL = [
@@ -1480,10 +1489,15 @@ function ss(u){ return SRCSET[u] || ''; }
     const rows = [
       [nl.contactWa, '<a dir="ltr" href="' + waLink(state.lang === 'ar' ? 'مرحبًا غيث، عندي استفسار.' : 'Hello GHAITH, I have a question.') + '" target="_blank" rel="noopener">' + BRAND.whatsappDisplay + '</a>'],
       [nl.contactPhone, '<a dir="ltr" href="tel:+' + BRAND.phone + '">' + BRAND.phoneDisplay + '</a>'],
-      [nl.contactEmail, '<a href="mailto:' + BRAND.email + '">' + BRAND.email + '</a>' + ph()],
-      [nl.contactIg, '<a href="' + BRAND.instagramUrl + '" target="_blank" rel="noopener"><span dir="ltr">' + esc(BRAND.instagram) + '</span></a>' + ph()],
-      [nl.contactAddress, '<span>' + esc(state.lang === 'ar' ? BRAND.addressAr : BRAND.address) + '</span>' + ph()]
+      [nl.contactEmail, '<a dir="ltr" href="mailto:' + esc(BRAND.email) + '">' + esc(BRAND.email) + '</a>' + ph()]
     ];
+    if (SHOW.instagram) rows.push([nl.contactIg,
+      '<a href="' + esc(BRAND.instagramUrl) + '" target="_blank" rel="noopener"><span dir="ltr">' + esc(BRAND.instagram) + '</span></a>' + ph()]);
+    if (SHOW.address) {
+      const line = state.lang === 'ar' ? BRAND.addressAr : BRAND.address;
+      const mark = state.lang === 'ar' ? BRAND.landmarkAr : BRAND.landmark;
+      rows.push([nl.contactAddress, '<span>' + esc(line) + (mark ? '، ' + esc(mark) : '') + '</span>' + ph()]);
+    }
     return pageHead(nl.contactEyebrow, nl.contactTitle, nl.contactLede) +
       '<div class="wrap contact-grid">' +
       '<div><div class="c-list">' + rows.map(([k, v]) =>
@@ -1560,6 +1574,12 @@ function ss(u){ return SRCSET[u] || ''; }
     $('#fCurrency').textContent = nl.currency;
     $('#fContact').innerHTML = esc(nl.contactWa) + ' <span dir="ltr">' + BRAND.whatsappDisplay + '</span><br>' + esc(nl.contactPhone) + ' <span dir="ltr">' + BRAND.phoneDisplay + '</span>';
     $('#footIg').href = BRAND.instagramUrl; $('#footFb').href = BRAND.facebookUrl;
+    /* hidden means hidden: no element to tap and no link to follow */
+    [['#footIg', SHOW.instagram], ['#footFb', SHOW.facebook]].forEach(function (x) {
+      const el = $(x[0]); if (!el) return;
+      el.style.display = x[1] ? '' : 'none';
+      if (!x[1]) el.removeAttribute('href');
+    });
     $('#footWa').href = waLink(state.lang === 'ar' ? 'مرحبًا غيث' : 'Hello GHAITH');
     $('#waFloat').href = waLink(state.lang === 'ar' ? 'مرحبًا غيث، عندي استفسار.' : 'Hello GHAITH, I have a question.');
     $$('.lang button').forEach(b => {
