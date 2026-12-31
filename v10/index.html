@@ -472,6 +472,11 @@ html[dir="rtl"] .hero__wordmark .main{letter-spacing:.04em}
 html[dir="rtl"] .lookbook__line{line-height:1.35}
 html[dir="rtl"] .hero__line{line-height:1.35;letter-spacing:0}
 html[dir="rtl"] .display{line-height:1.35;letter-spacing:0}
+
+/* the phone header: the nav lives behind the menu button, and the wordmark
+   keeps the size it had before it became the page's h1 */
+.hero__wordmark{font-size:inherit}
+@media(max-width:860px){.nav{display:none}.header-in{grid-template-columns:1fr auto}}
 </style>
 </head>
 <body>
