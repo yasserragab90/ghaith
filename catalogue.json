@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "updated": "2026-12-31T23:59:13.502Z",
+  "settings": {
+    "companyEn": "GHAITH BY A&Y",
+    "companyAr": "غيث",
+    "whatsapp": "201066989850",
+    "whatsappDisplay": "01066989850",
+    "phone": "201111772719",
+    "phoneDisplay": "01111772719",
+    "email": "yasserragab271@gmail.com",
+    "addressEn": "GHAITH clothing factory is located behind Bakha Furniture & Houseware, Mariouteya, on the Saqqara Tourist Road, Mariouteya, Haram, Giza.",
+    "addressAr": "يقع مصنع غيث للملابس خلف معرض بخة للمفروشات والأدوات المنزلية، المريوطية، على طريق سقارة السياحي، المريوطية، هرم، الجيزة.",
+    "regNo": "",
+    "taxNo": "",
+    "freeOver": 2000
+  },
+  "products": [
+    {
+      "slug": "denim-shirt",
+      "cat": "men",
+      "badge": null,
+      "price": 890,
+      "old": null,
+      "hex": "#3B4A63",
+      "visible": true,
+      "name": {
+        "en": "Denim Shirt",
+        "ar": "قميص جينز"
+      },
+      "colour": {
+        "en": "Indigo",
+        "ar": "نيلي"
+      },
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "shots": [
+        "img/denim-shirt-900.jpg",
+        "img/denim-shirt-alt-900.jpg"
+      ],
+      "short": {
+        "en": "A work shirt in mid-weight indigo denim. Two chest pockets, corozo buttons, and a collar that holds.",
+        "ar": "قميص عمل من جينز نيلي متوسط الوزن. جيبان على الصدر، أزرار كوروزو، وياقة تحفظ شكلها."
+      },
+      "fabric": {
+        "en": "Mid-weight indigo denim, rinsed once. It will fade where you fold it.",
+        "ar": "جينز نيلي متوسط الوزن، مغسول مرة. سيتلاشى لونه عند مواضع الطيّ."
+      },
+      "care": {
+        "en": [
+          "Wash cold and rarely",
+          "Inside out, with like colours",
+          "Line dry",
+          "Iron on the reverse"
+        ],
+        "ar": [
+          "اغسل بماء بارد وعلى فترات متباعدة",
+          "مقلوبًا ومع ألوان مشابهة",
+          "جفّف على الحبل",
+          "اكوِ على الظهر"
+        ]
+      },
+      "fit": {
+        "en": "Regular through the body, straight hem. Take your usual size.",
+        "ar": "معتدل في الجسم بطرف مستقيم. خذ مقاسك المعتاد."
+      }
+    },
+    {
+      "slug": "field-shirt",
+      "cat": "men",
+      "badge": "new",
+      "price": 1650,
+      "old": null,
+      "hex": "#4A4E33",
+      "visible": true,
+      "name": {
+        "en": "Field Shirt, Olive",
+        "ar": "قميص ميداني، زيتوني"
+      },
+      "colour": {
+        "en": "Olive",
+        "ar": "زيتوني"
+      },
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "shots": [
+        "img/field-shirt-900.jpg",
+        "img/field-shirt-alt-900.jpg"
+      ],
+      "short": {
+        "en": "An overshirt in olive cotton twill, cut to layer over a tee or a knit. Deep pockets, matte finish.",
+        "ar": "قميص خارجي من تويل قطني زيتوني، مقصوص ليُلبس فوق تيشيرت أو تريكو. جيوب عميقة وملمس مطفي."
+      },
+      "fabric": {
+        "en": "Cotton twill with a dry, matte finish. Softens with every wash.",
+        "ar": "تويل قطني بملمس مطفي جاف. يلين مع كل غسلة."
+      },
+      "care": {
+        "en": [
+          "Wash cold",
+          "Close the buttons first",
+          "Line dry in shade",
+          "Warm iron"
+        ],
+        "ar": [
+          "اغسل بماء بارد",
+          "أغلق الأزرار أولًا",
+          "جفّف في الظل",
+          "اكوِ بحرارة متوسطة"
+        ]
+      },
+      "fit": {
+        "en": "Generous, made to layer. If you wear it as a shirt alone, take one size down.",
+        "ar": "واسع، مصنوع للطبقات. إن لبسته وحده كقميص، خذ مقاسًا أصغر."
+      }
+    },
+    {
+      "slug": "wool-knit",
+      "cat": "women",
+      "badge": null,
+      "price": 1650,
+      "old": null,
+      "hex": "#D9CDB4",
+      "visible": true,
+      "name": {
+        "en": "Wool Knit, Beige",
+        "ar": "تريكو صوف، بيج"
+      },
+      "colour": {
+        "en": "Beige",
+        "ar": "بيج"
+      },
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "shots": [
+        "img/wool-knit-900.jpg",
+        "img/wool-knit-alt-900.jpg"
+      ],
+      "short": {
+        "en": "A soft wool knit with a wide neck and a generous sleeve. Warm without weight.",
+        "ar": "تريكو صوف ناعم برقبة واسعة وكم واسع. دافئ بلا ثقل."
+      },
+      "fabric": {
+        "en": "Fine wool yarn, knitted in a loose gauge so it drapes rather than sits.",
+        "ar": "خيط صوف ناعم، محبوك بقياس واسع ليتهدّل بدل أن يجلس صلبًا."
+      },
+      "care": {
+        "en": [
+          "Hand wash cold or dry clean",
+          "Do not wring",
+          "Dry flat, away from heat",
+          "Fold, never hang"
+        ],
+        "ar": [
+          "اغسل باليد بماء بارد أو تنظيف جاف",
+          "لا تعصر",
+          "جفّف مسطّحًا بعيدًا عن الحرارة",
+          "اطوِه ولا تعلّقه"
+        ]
+      },
+      "fit": {
+        "en": "Relaxed with a dropped shoulder. Take your usual size.",
+        "ar": "واسع بكتف منخفض. خذ مقاسك المعتاد."
+      }
+    },
+    {
+      "slug": "rib-knit",
+      "cat": "women",
+      "badge": null,
+      "price": 1450,
+      "old": null,
+      "hex": "#B49A78",
+      "visible": true,
+      "name": {
+        "en": "Rib Knit, Camel",
+        "ar": "تريكو مضلع، جملي"
+      },
+      "colour": {
+        "en": "Camel",
+        "ar": "جملي"
+      },
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "shots": [
+        "img/rib-knit-900.jpg",
+        "img/rib-knit-alt-900.jpg"
+      ],
+      "short": {
+        "en": "A fine rib knit that follows the body without gripping it. Made to be the layer you reach for first.",
+        "ar": "تريكو مضلع ناعم يتبع الجسم دون أن يشدّه. الطبقة التي تمتدّ إليها أولًا."
+      },
+      "fabric": {
+        "en": "Fine ribbed cotton-wool blend, knitted in one piece to keep the line clean.",
+        "ar": "مزيج قطن وصوف مضلع ناعم، محبوك كقطعة واحدة ليظل الخط نظيفًا."
+      },
+      "care": {
+        "en": [
+          "Hand wash cold",
+          "Do not wring",
+          "Dry flat",
+          "Fold, never hang"
+        ],
+        "ar": [
+          "اغسل باليد بماء بارد",
+          "لا تعصر",
+          "جفّف مسطّحًا",
+          "اطوِه ولا تعلّقه"
+        ]
+      },
+      "fit": {
+        "en": "Close to the body with a little ease. Take your usual size.",
+        "ar": "قريب من الجسم بقليل من الاتساع. خذ مقاسك المعتاد."
+      }
+    },
+    {
+      "slug": "straight-denim",
+      "cat": "men",
+      "badge": null,
+      "price": 1100,
+      "old": null,
+      "hex": "#3B4A63",
+      "visible": true,
+      "name": {
+        "en": "Straight Denim",
+        "ar": "جينز مستقيم"
+      },
+      "colour": {
+        "en": "Indigo",
+        "ar": "نيلي"
+      },
+      "sizes": [
+        "28",
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "shots": [
+        "img/straight-denim-900.jpg",
+        "img/straight-denim-alt-900.jpg"
+      ],
+      "short": {
+        "en": "A straight leg with a mid rise, in a denim heavy enough to hold a crease and soft enough to live in.",
+        "ar": "ساق مستقيمة بوسط مرتفع، من جينز ثقيل بما يكفي ليحفظ الطيّة، وناعم بما يكفي للاستعمال اليومي."
+      },
+      "fabric": {
+        "en": "Heavy indigo denim, rinsed once. Expect it to mould to you in the first month.",
+        "ar": "جينز نيلي ثقيل، مغسول مرة. سيتشكّل على جسمك في الشهر الأول."
+      },
+      "care": {
+        "en": [
+          "Wash cold, inside out, rarely",
+          "Line dry",
+          "No tumble dryer"
+        ],
+        "ar": [
+          "اغسل بماء بارد ومقلوبًا وعلى فترات متباعدة",
+          "جفّف على الحبل",
+          "بدون مجفّف"
+        ]
+      },
+      "fit": {
+        "en": "Straight through the leg, mid rise. Take your usual waist.",
+        "ar": "مستقيم على الساق بوسط مرتفع. خذ مقاس وسطك المعتاد."
+      }
+    },
+    {
+      "slug": "leather-jacket",
+      "cat": "men",
+      "badge": null,
+      "price": 3400,
+      "old": null,
+      "hex": "#1A1A1A",
+      "visible": true,
+      "name": {
+        "en": "Leather Jacket, Black",
+        "ar": "جاكيت جلد، أسود"
+      },
+      "colour": {
+        "en": "Black",
+        "ar": "أسود"
+      },
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "shots": [
+        "img/leather-jacket-900.jpg",
+        "img/leather-jacket-alt-900.jpg"
+      ],
+      "short": {
+        "en": "A clean moto jacket in black leather, stripped of hardware. It should look better in ten years than it does today.",
+        "ar": "جاكيت جلد أسود بقصة دراجة، بلا زخارف معدنية. يجب أن يبدو أفضل بعد عشر سنوات مما هو اليوم."
+      },
+      "fabric": {
+        "en": "Full-grain leather with a matte finish and a light lining.",
+        "ar": "جلد كامل الحبيبات بملمس مطفي وبطانة خفيفة."
+      },
+      "care": {
+        "en": [
+          "Wipe with a dry cloth",
+          "Condition once a year",
+          "Keep on a wide hanger",
+          "Never machine wash"
+        ],
+        "ar": [
+          "امسح بقطعة قماش جافة",
+          "غذِّه مرة كل عام",
+          "احفظه على علّاقة عريضة",
+          "لا تغسله في الغسالة أبدًا"
+        ]
+      },
+      "fit": {
+        "en": "Close over the shoulders with room for a knit underneath. Take your usual size.",
+        "ar": "قريب على الكتفين مع مساحة لتريكو تحته. خذ مقاسك المعتاد."
+      }
+    },
+    {
+      "slug": "little-knit",
+      "cat": "kids",
+      "badge": "new",
+      "price": 550,
+      "old": null,
+      "hex": "#E4DAC8",
+      "visible": true,
+      "name": {
+        "en": "Little Knit, Oat",
+        "ar": "تريكو صغير، شوفاني"
+      },
+      "colour": {
+        "en": "Oat",
+        "ar": "شوفاني"
+      },
+      "sizes": [
+        "2-3Y",
+        "4-5Y",
+        "6-7Y",
+        "8-9Y"
+      ],
+      "shots": [
+        "img/little-knit-900.jpg",
+        "img/little-knit-alt-900.jpg"
+      ],
+      "short": {
+        "en": "The same wool we use for the grown-up knits, in a small size. Soft, warm, and made to be handed down.",
+        "ar": "نفس الصوف الذي نستخدمه في التريكو الكبير، بمقاس صغير. ناعم ودافئ ومصنوع ليُورَّث."
+      },
+      "fabric": {
+        "en": "Soft wool yarn, knitted loosely so it never feels tight.",
+        "ar": "خيط صوف ناعم، محبوك بشكل واسع حتى لا يضيق أبدًا."
+      },
+      "care": {
+        "en": [
+          "Hand wash cold",
+          "Dry flat",
+          "Fold, never hang"
+        ],
+        "ar": [
+          "اغسل باليد بماء بارد",
+          "جفّف مسطّحًا",
+          "اطوِه ولا تعلّقه"
+        ]
+      },
+      "fit": {
+        "en": "Roomy, with a little growing space. Take your child’s usual age size.",
+        "ar": "واسع، مع مساحة للنمو. خذ مقاس العمر المعتاد لطفلك."
+      }
+    }
+  ]
+}

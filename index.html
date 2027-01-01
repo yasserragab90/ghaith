@@ -482,6 +482,20 @@ html[dir="rtl"] .display{line-height:1.35;letter-spacing:0}
    keeps the size it had before it became the page's h1 */
 .hero__wordmark{font-size:inherit}
 @media(max-width:860px){.nav{display:none}.header-in{grid-template-columns:1fr auto}}
+/* مساعد المقاس */
+.sizehelp{border:1px solid var(--line);background:var(--ivory-2);padding:18px;margin-top:16px}
+.sizehelp .eyebrow{display:block}
+.sizehelp__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.sizehelp__row label{display:block;min-width:0}
+.sizehelp__row input,.sizehelp__row select{min-width:0}
+.sizehelp__row label>span{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sizehelp__row input,.sizehelp__row select{width:100%;padding:11px 12px;border:1px solid var(--line-2);background:#fff;color:inherit;font:inherit;border-radius:0}
+.sizehelp__row label[hidden]{display:none}
+.sizehelp__out:empty{display:none}
+.sizehelp__out{margin-top:16px}
+.sizehelp__res{font-family:var(--serif);font-size:22px;line-height:1.4}
+.sizehelp__res b{font-weight:500}
+@media(max-width:640px){.sizehelp__row{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -736,7 +750,10 @@ function ss(u){ return SRCSET[u] || ''; }
     fit:{en:'Roomy, with a little growing space. Take your child’s usual age size.',
          ar:'واسع، مع مساحة للنمو. خذ مقاس العمر المعتاد لطفلك.'} }
 ];
-  const P = P_ALL.filter(function (p) { return ['linen-shirt', 'heavyweight-tee'].indexOf(p.slug) < 0; });
+  let P = P_ALL.filter(function (p) { return ['linen-shirt', 'heavyweight-tee'].indexOf(p.slug) < 0; });
+  /* what the shop sells, as the admin last published it. Empty means the
+     list built into this page is what you see. */
+  const CATALOGUE = { settings: null, products: null, updated: null };
   const POSTS = [
   { slug:'the-name', date:{en:'December 2026', ar:'ديسمبر ٢٠٢٦'},
     title:{en:'The name, and why we kept it', ar:'الاسم، ولماذا احتفظنا به'},
@@ -790,6 +807,119 @@ function ss(u){ return SRCSET[u] || ''; }
     kids: { head:{en:['Age','Chest','Length'], ar:['العمر','الصدر','الطول']},
       rows:[['2–3Y','54','38'],['4–5Y','58','41'],['6–7Y','62','44'],['8–9Y','66','47']] }
   };
+  /* مساعد المقاس. بيقرا من SIZE_TABLES نفسها، فمفيش جدول تاني بيتخالف معاها.
+     الحسبة تقريبية: 0.55 من الوزن + 0.5 من الطول ناقص ثابت، والثابت ده هو
+     اللي بيربط الرقم بالصدر أو بالوسط اللي في الجدول. الفرق بين مقاس ومقاس
+     في الجدول ٦ سم صدر، وده حوالي ١٠ كيلو، وده اللي بيخلي الحسبة تنفع. */
+  const KID_BANDS = [[98, '2-3Y'], [110, '4-5Y'], [122, '6-7Y'], [134, '8-9Y']];
+
+  function kindOf(p) {
+    if (p.cat === 'kids') return 'kids';
+    if (p.cat === 'men' && p.slug === 'straight-denim') return 'denim';
+    return p.cat === 'men' ? 'men' : (p.cat === 'women' ? 'women' : 'men');
+  }
+
+  function sizeHelper(kind) {
+    const nl = T[state.lang];
+    const picker = kind === 'auto'
+      ? '<label><span>' + esc(nl.sizeHelpPiece) + '</span><select data-sh="kind">' +
+        [['men', nl.nav.men], ['women', nl.nav.women], ['denim', nl.sizeHelpDenim || 'Denim'], ['kids', nl.nav.kids]]
+          .map(([k, l]) => '<option value="' + k + '">' + esc(l) + '</option>').join('') + '</select></label>'
+      : '';
+    const k = kind === 'auto' ? 'men' : kind;
+    return '<div class="sizehelp" data-kind="' + esc(kind) + '">' +
+      '<span class="eyebrow">' + esc(nl.sizeHelpTitle) + '</span>' +
+      '<p class="small mt-12">' + esc(kind === 'kids' ? nl.sizeHelpKids : nl.sizeHelpLede) + '</p>' +
+      '<div class="sizehelp__row">' + picker +
+      '<label><span>' + esc(nl.sizeHelpHeight) + '</span><input type="number" inputmode="numeric" data-sh="h" placeholder="' + (k === 'kids' ? '110' : '175') + '"></label>' +
+      '<label class="sh-w"' + (k === 'kids' ? ' hidden' : '') + '><span>' + esc(nl.sizeHelpWeight) + '</span><input type="number" inputmode="numeric" data-sh="w" placeholder="70"></label>' +
+      '<label class="sh-fit"' + (k === 'kids' ? ' hidden' : '') + '><span>' + esc(nl.sizeHelpFit) + '</span><select data-sh="fit"><option value="regular">' + esc(nl.sizeHelpFitRegular) + '</option><option value="loose">' + esc(nl.sizeHelpFitLoose) + '</option></select></label>' +
+      '</div>' +
+      '<button class="btn btn--solid" type="button" data-sh="go">' + esc(nl.sizeHelpGo) + '</button>' +
+      '<div class="sizehelp__out" data-sh="out" aria-live="polite"></div>' +
+      '</div>';
+  }
+
+  function sizeAdvice(kind, h, w, loose) {
+    const nl = T[state.lang];
+    const wa = '<a class="btn mt-24" href="' + waLink(state.lang === 'ar' ? 'مرحبًا غيث، محتاج مساعدة في المقاس.' : 'Hello GHAITH, I need help with sizing.') + '" target="_blank" rel="noopener">' + esc(nl.contactWa) + '</a>';
+    const guide = '<p class="small mt-12">' + esc(nl.sizeHelpGuide) + '</p>';
+    if (kind === 'kids') {
+      if (!isFinite(h) || h < 70 || h > 170) return '<p class="small">' + esc(nl.sizeHelpNeed) + '</p>';
+      let pick = KID_BANDS[KID_BANDS.length - 1][1];
+      for (const b of KID_BANDS) { if (h <= b[0]) { pick = b[1]; break; } }
+      return '<p class="sizehelp__res">' + esc(nl.sizeHelpResult) + '<b>' + esc(sizeLabel(pick)) + '</b></p>' +
+        '<p class="small mt-12">' + esc(nl.sizeHelpKidsNote) + '</p>' + wa;
+    }
+    if (!isFinite(h) || h < 130 || h > 215 || !isFinite(w) || w < 30 || w > 200) {
+      return '<p class="small">' + esc(nl.sizeHelpNeed) + '</p>';
+    }
+    const rows = SIZE_TABLES[kind].rows;
+    const est = Math.round(0.5 * w + 0.5 * h - (kind === 'denim' ? 42 : 30));
+    const girths = rows.map(r => Number(r[1]));
+    /* المدى اللي المقاس بيناسب من الجسم: الجدول بيقيس القطعة، والقطعة بتوسع
+       ٦ سم عن الجسم، فالقطعة ٩٦ بتناسب صدر جسم من ٨٤ لـ ٩٢. الجينز بيقيس
+       الوسط نفسه، فالمدى حوالين الرقم بـ ٢ سم. */
+    const rangeOf = g => kind === 'denim' ? [g - 2, g + 2] : [g - 12, g - 4];
+    const hits = [];
+    rows.forEach(function (r, k) {
+      const rg = rangeOf(girths[k]);
+      if (est >= rg[0] && est <= rg[1]) hits.push(k);
+    });
+    let i;
+    if (hits.length) i = hits[hits.length - 1];
+    else {
+      let best = 0, dist = Infinity;
+      rows.forEach(function (r, k) {
+        const rg = rangeOf(girths[k]);
+        const d = Math.abs(est - (rg[0] + rg[1]) / 2);
+        if (d < dist) { dist = d; best = k; }
+      });
+      i = best;
+    }
+    const edge = est < rangeOf(girths[0])[0] || est > rangeOf(girths[girths.length - 1])[1];
+    let between = hits.length > 1 ? rows[hits[0]][0] : null;
+    if (loose && i < rows.length - 1) { i += 1; between = null; }
+    const size = rows[i][0];
+    const label = kind === 'denim' ? nl.sizeHelpEstimateWaist : nl.sizeHelpEstimate;
+    const head = between
+      ? '<p class="sizehelp__res">' + esc(nl.sizeHelpBetween) + '<b>' + esc(between) + '</b>' + esc(nl.sizeHelpAnd) + '<b>' + esc(size) + '</b></p>'
+      : '<p class="sizehelp__res">' + esc(nl.sizeHelpResult) + '<b>' + esc(size) + '</b></p>';
+    const rg = rangeOf(girths[i]);
+    return head +
+      '<p class="small mt-12">' + esc(label) + est + ' ' + (state.lang === 'ar' ? 'سم' : 'cm') + ' · ' +
+      esc(size) + ' ' + (state.lang === 'ar' ? 'بيناسب ' : 'fits ') + rg[0] + '–' + rg[1] + ' ' +
+      (state.lang === 'ar' ? 'سم' : 'cm') + '</p>' +
+      (edge ? '<p class="small mt-12">' + esc(nl.sizeHelpEdge) + '</p>' : '') +
+      guide + wa;
+  }
+
+  function bindSizeHelper() {
+    $$('.sizehelp').forEach(function (box) {
+      const kindSel = box.querySelector('[data-sh="kind"]');
+      const sync = function () {
+        const kids = (kindSel ? kindSel.value : box.dataset.kind) === 'kids';
+        const wl = box.querySelector('.sh-w'), fl = box.querySelector('.sh-fit');
+        if (wl) wl.hidden = kids;
+        if (fl) fl.hidden = kids;
+      };
+      if (kindSel) kindSel.addEventListener('change', function () {
+        sync();
+        box.querySelector('[data-sh="out"]').innerHTML = '';
+      });
+      sync();
+      box.querySelector('[data-sh="go"]').addEventListener('click', function () {
+        const kind = kindSel ? kindSel.value : box.dataset.kind;
+        const hEl = box.querySelector('[data-sh="h"]'), wEl = box.querySelector('[data-sh="w"]');
+        const fEl = box.querySelector('[data-sh="fit"]');
+        const h = hEl ? Number(hEl.value) : NaN;
+        const w = wEl ? Number(wEl.value) : NaN;
+        box.querySelector('[data-sh="out"]').innerHTML =
+          sizeAdvice(kind, h, w, fEl && fEl.value === 'loose');
+      });
+    });
+  }
+
   const T = {
   en: {
     topbar: 'Free delivery over EGP 2,000 · Exchange within 14 days · Orders confirmed on WhatsApp',
@@ -847,6 +977,17 @@ function ss(u){ return SRCSET[u] || ''; }
     sizesHow2:'Length: from the highest point of the shoulder to the hem.',
     sizesHow3:'Waist: measure around where your trousers sit, not at the narrowest point.',
     sizesNote:'These tables are a starting point and will be replaced with the measurements of the actual pieces once production samples are measured.',
+    sizeHelpTitle:'Size helper', sizeHelpLede:'Type your height and weight and we will tell you the closest size on the chart below.',
+    sizeHelpKids:'Children sizes go by height. Type the height in centimetres.',
+    sizeHelpHeight:'Height (cm)', sizeHelpWeight:'Weight (kg)', sizeHelpFit:'Fit',
+    sizeHelpFitRegular:'True to size', sizeHelpFitLoose:'A little loose',
+    sizeHelpPiece:'The piece', sizeHelpDenim:'Denim', sizeHelpGo:'Tell me my size',
+    sizeHelpNeed:'Type a height and a weight and we will answer.',
+    sizeHelpResult:'Closest size: ', sizeHelpBetween:'You are between ', sizeHelpAnd:' and ',
+    sizeHelpEstimate:'Estimated chest ', sizeHelpEstimateWaist:'Estimated waist ', sizeHelpChartSays:'the chart says ',
+    sizeHelpEdge:'That is outside the range of the chart, so the nearest size is a guess. Ask us first.',
+    sizeHelpKidsNote:'Children sizes are cut by age and height. If the child is tall for their age, take the size up.',
+    sizeHelpGuide:'This is a guide, not a promise: the estimate comes from your height and weight, and the real numbers are in the chart. If you land between two sizes, write to us.',
     journalLede:'Notes on cloth, care and the name.',
     contactEyebrow:'Contact', contactTitle:'Talk to us',
     contactLede:'Sizing questions, an order, or a piece you cannot find, write to us and a person answers.',
@@ -919,6 +1060,17 @@ function ss(u){ return SRCSET[u] || ''; }
     sizesHow2:'الطول: من أعلى نقطة في الكتف حتى الطرف.',
     sizesHow3:'الوسط: قس حول مكان جلوس البنطلون، لا عند أضيق نقطة.',
     sizesNote:'هذه الجداول نقطة بداية وستُستبدل بمقاسات القطع الفعلية بعد قياس عينات الإنتاج.',
+    sizeHelpTitle:'مساعد المقاس', sizeHelpLede:'اكتب طولك ووزنك، ونقولك أقرب مقاس من الجدول اللي تحت.',
+    sizeHelpKids:'مقاسات الأطفال بالطول. اكتب الطول بالسنتيمتر.',
+    sizeHelpHeight:'الطول (سم)', sizeHelpWeight:'الوزن (كجم)', sizeHelpFit:'الشكل',
+    sizeHelpFitRegular:'على المقاس', sizeHelpFitLoose:'واسع شوية',
+    sizeHelpPiece:'القطعة', sizeHelpDenim:'جينز', sizeHelpGo:'قولي مقاسي',
+    sizeHelpNeed:'اكتب الطول والوزن وأقولك.',
+    sizeHelpResult:'أقرب مقاس: ', sizeHelpBetween:'انت بين ', sizeHelpAnd:' و ',
+    sizeHelpEstimate:'صدرك التقريبي ', sizeHelpEstimateWaist:'وسطك التقريبي ', sizeHelpChartSays:'والجدول بيقول ',
+    sizeHelpEdge:'ده برّه مدى الجدول، فأقرب مقاس هنا تخمين. اسألنا الأول.',
+    sizeHelpKidsNote:'مقاسات الأطفال بالعمر والطول. لو الطفل طويل بالنسبة لسنه، خد المقاس الأكبر.',
+    sizeHelpGuide:'ده دليل مش وعد: الحسبة تقريبية من الطول والوزن، والأرقام الحقيقية في الجدول. لو طلعت بين مقاسين، كلمنا.',
     journalLede:'ملاحظات عن القماش والعناية والاسم.',
     contactEyebrow:'تواصل', contactTitle:'تواصل معنا',
     contactLede:'سؤال عن مقاس، أو طلب، أو قطعة لم تجدها؟ اكتب لنا، وسيجيبك إنسان.',
@@ -1002,8 +1154,19 @@ function ss(u){ return SRCSET[u] || ''; }
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = n => state.lang === 'ar' ? n.toLocaleString('en-US') + ' ج.م' : 'EGP ' + n.toLocaleString('en-US');
   const bySlug = s => P.find(p => p.slug === s);
+  /* the labels are cut in Latin (2-3Y) because that is what is sewn into the
+     garment; in Arabic the page says it in Arabic */
+  const AR_DIGIT = '٠١٢٣٤٥٦٧٨٩';
+  const arDigits = v => String(v).replace(/[0-9]/g, d => AR_DIGIT[+d]);
+  function sizeLabel(sz) {
+    const m = /^(\d+)\s*[-–]\s*(\d+)\s*Y$/i.exec(String(sz));
+    if (!m) return String(sz);
+    return state.lang === 'ar' ? arDigits(m[1]) + '–' + arDigits(m[2]) + ' سنوات'
+      : m[1] + '–' + m[2] + 'Y';
+  }
   /* a saved list can outlive a piece: drop anything the catalogue no longer has,
      and anything that is not a size and a whole quantity */
+  function cleanSavedItems() {
   state.items = state.items.filter(function (i) {
     return i && typeof i.slug === 'string' && bySlug(i.slug) &&
       typeof i.size === 'string' && i.size.length > 0 && i.size.length < 12 &&
@@ -1014,8 +1177,17 @@ function ss(u){ return SRCSET[u] || ''; }
   ['name', 'phone', 'city', 'note'].forEach(function (k) {
     if (typeof state.details[k] !== 'string') delete state.details[k];
   });
+  }
   const ph = () => BRAND.placeholder ? ' <span class="ph">' + t('placeholderTag') + '</span>' : '';
   const art = (slug, kind) => (ART[slug] || {})[kind || 'flat'] || '';
+  /* the pictures a piece shows: its own list when the catalogue gives one,
+     otherwise the pair built into this page */
+  function shotsOf(p) {
+    const own = ((p && p.shots) || []).filter(Boolean);
+    if (own.length) return own;
+    const a = art(p.slug, 'flat'), b = art(p.slug, 'alt');
+    return [a].concat(b && b !== a ? [b] : []).filter(Boolean);
+  }
 
   /* one picture per photograph: WebP first, the JPG kept as the fallback */
   function pic(src, alt, opts) {
@@ -1151,7 +1323,7 @@ function ss(u){ return SRCSET[u] || ''; }
       return '<div class="ci">' +
         '<div class="ci-img">' + pic(art(p.slug), L(p.name), { loading: 'lazy' }) + '</div>' +
         '<div><div class="ci-name">' + esc(L(p.name)) + '</div>' +
-        '<div class="ci-meta">' + esc(t('sizeLabel')) + ' ' + esc(i.size) + '</div>' +
+        '<div class="ci-meta">' + esc(t('sizeLabel')) + ' ' + esc(sizeLabel(i.size)) + '</div>' +
         '<div class="ci-line"><div class="ci-qty">' +
         '<button data-q="' + idx + ':-1" aria-label="-">−</button><span>' + i.qty + '</span>' +
         '<button data-q="' + idx + ':1" aria-label="+">+</button></div>' +
@@ -1238,11 +1410,12 @@ function ss(u){ return SRCSET[u] || ''; }
     if (!p) return '';
     const badge = p.badge === 'sale' ? '<span class="card__badge card__badge--sale">' + (state.lang === 'ar' ? 'عرض' : 'Sale') + '</span>'
       : p.badge === 'new' ? '<span class="card__badge">' + (state.lang === 'ar' ? 'جديد' : 'New') + '</span>' : '';
-    const alt = art(p.slug, 'alt');
+    const shots = shotsOf(p);
+    const alt = shots[1] || '';
     const altText = L(p.name) + ', ' + L(p.colour);
     return '<a class="card' + (opts.lead ? ' card--lead' : '') + '" href="#/product/' + esc(p.slug) + '">' +
       '<div class="card__media">' + badge +
-        pic(art(p.slug), altText, { cls: 'card__flat', loading: opts.eager ? 'eager' : 'lazy', decoding: 'async' }) +
+        pic(shots[0], altText, { cls: 'card__flat', loading: opts.eager ? 'eager' : 'lazy', decoding: 'async' }) +
         (alt && HOVER ? pic(alt, '', { cls: 'card__alt', loading: 'lazy', decoding: 'async', attrs: ' aria-hidden="true"' }) : '') +
       '</div>' +
       '<div class="card__name">' + esc(L(p.name)) + '</div>' +
@@ -1366,8 +1539,7 @@ function ss(u){ return SRCSET[u] || ''; }
       '<a href="#/collection">' + esc(nl.nav.collection) + '</a><span>/</span><span>' + esc(L(p.name)) + '</span>';
     const related = P.filter(x => x.slug !== p.slug && x.cat === p.cat).slice(0, 3);
     const rel = related.length ? related : P.filter(x => x.slug !== p.slug).slice(0, 3);
-    const altShot = art(p.slug, 'alt');
-    const shots = altShot && altShot !== art(p.slug) ? [{ src: art(p.slug) }, { src: altShot }] : [{ src: art(p.slug) }];
+    const shots = shotsOf(p).map(src => ({ src: src }));
 
     return '<div class="wrap">' + '<div class="crumbs">' + crumb + '</div>' + '</div>' +
       '<div class="wrap pdp">' +
@@ -1391,7 +1563,8 @@ function ss(u){ return SRCSET[u] || ''; }
       '<div class="pd-group"><div class="pd-lbl"><span>' + esc(nl.sizeLabel) + '</span>' +
       '<a href="#/sizes">' + esc(nl.sizeGuide) + '</a></div>' +
       '<div class="sizes" id="sizes">' + p.sizes.map(s =>
-        '<button class="size" data-size="' + s + '" aria-pressed="false">' + s + '</button>').join('') + '</div></div>' +
+        '<button class="size" data-size="' + esc(s) + '" aria-pressed="false">' + esc(sizeLabel(s)) + '</button>').join('') + '</div></div>' +
+      sizeHelper(kindOf(p)) +
       '<div class="pd-group"><div class="pd-lbl"><span>' + esc(nl.qtyLabel) + '</span></div>' +
       '<div class="qty"><button id="qMinus" aria-label="-">−</button><span id="qVal">1</span><button id="qPlus" aria-label="+">+</button></div></div>' +
       '<div class="pd-buy">' +
@@ -1440,18 +1613,26 @@ function ss(u){ return SRCSET[u] || ''; }
 
   function sizeTable(key, title) {
     const tb = SIZE_TABLES[key];
+    const en = state.lang === 'en';
     const head = (tb.head && (tb.head[state.lang] || tb.head.en)) || [];
+    const fits = key === 'kids' ? '' : (key === 'denim'
+      ? (en ? 'The number is the waist it fits: ' : 'المقاس بيقيس الوسط نفسه: ') +
+        tb.rows.map(r => r[0] + ' = ' + r[1] + ' ' + (en ? 'cm' : 'سم')).join(' · ')
+      : (en ? 'The piece is cut 6 cm wider than the body, so each size fits a body chest of: '
+            : 'القطعة بتوسع ٦ سم عن الجسم، فكل مقاس بيناسب صدر جسم: ') +
+        tb.rows.map(r => r[0] + ' ' + (Number(r[1]) - 12) + '–' + (Number(r[1]) - 4) + ' ' + (en ? 'cm' : 'سم')).join(' · '));
     return '<h2 class="display h3 mt-40">' + esc(title) + '</h2>' +
       '<div class="table-wrap"><table class="size"><thead><tr>' +
       head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
-      tb.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') +
-      '</tbody></table></div>';
+      tb.rows.map(r => '<tr>' + r.map((c, i) => '<td>' + esc(i === 0 ? sizeLabel(c) : c) + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table></div>' +
+      (fits ? '<p class="small mt-12">' + esc(fits) + '</p>' : '');
   }
 
   function viewSizes() {
     const nl = T[state.lang];
     return pageHead(nl.sizesEyebrow, nl.sizesTitle, nl.sizesLede) +
-      '<div class="wrap">' +
+      '<div class="wrap">' + sizeHelper('auto') +
       sizeTable('men', nl.sizesMen) + sizeTable('women', nl.sizesWomen) +
       sizeTable('denim', nl.sizesDenim) + sizeTable('kids', nl.sizesKids) +
       '<h2 class="display h3 mt-40">' + esc(nl.sizesHowTitle) + '</h2>' +
@@ -1527,9 +1708,26 @@ function ss(u){ return SRCSET[u] || ''; }
       ['الخصوصية', 'نجمع فقط اللي محتاجينه للرد عليك وتوصيل طلبك: اسمك، ورقم تليفونك، ومدينتك، وأي ملاحظة تكتبها. الحاجات دي بتتحفظ على جهازك أنت، في التاب اللي فاتحه بس، وبتتمسح أول ما تقفل التاب أو تأكد إن الطلب اتبعت. مفيش حاجة بتتبعت لأي سيرفر ولا حد بيشوفها قبل ما تفتح واتساب وتأكد إنك بعتت الرسالة.'],
       ['الشروط', 'الأسعار بالجنيه المصري وقد تتغير دون إشعار. قد تختلف الألوان قليلًا بين الشاشة والقماش. لا شيء في هذا الموقع يُعد عرضًا ملزمًا حتى نؤكد طلبك على واتساب.']
     ];
+    const st = CATALOGUE.settings || {};
+    const name = en ? (st.companyEn || 'GHAITH BY A&Y') : (st.companyAr || 'غيث');
+    const rows = [];
+    rows.push([en ? 'Shop' : 'المتجر', esc(name)]);
+    if (st.regNo) rows.push([en ? 'Commercial register' : 'السجل التجاري', '<span dir="ltr">' + esc(st.regNo) + '</span>']);
+    if (st.taxNo) rows.push([en ? 'Tax number' : 'الرقم الضريبي', '<span dir="ltr">' + esc(st.taxNo) + '</span>']);
+    rows.push([en ? 'Address' : 'العنوان',
+      esc(en ? (st.addressEn || BRAND.address) : (st.addressAr || BRAND.addressAr))]);
+    rows.push([en ? 'WhatsApp' : 'واتساب',
+      '<span dir="ltr">' + esc(st.whatsappDisplay || BRAND.whatsappDisplay) + '</span>']);
+    if (st.phoneDisplay) rows.push([en ? 'Phone' : 'تليفون', '<span dir="ltr">' + esc(st.phoneDisplay) + '</span>']);
+    if (st.email) rows.push([en ? 'Email' : 'البريد', '<span dir="ltr">' + esc(st.email) + '</span>']);
+    const shopBlock = '<h2 class="display h3 mt-40">' + (en ? 'The shop' : 'المتجر والتواصل') + '</h2>' +
+      '<dl style="margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:14px;line-height:1.7">' +
+      rows.map(([k, v]) => '<dt style="color:var(--muted);white-space:nowrap">' + k + '</dt><dd style="margin:0">' + v + '</dd>').join('') +
+      '</dl>';
     return pageHead(en ? 'Information' : 'معلومات', t('policiesTitle'), null, crumb) +
       '<div class="wrap"><article class="article">' +
       blocks.map(([h, b]) => '<h2 class="display h3 mt-40">' + esc(h) + '</h2><p class="mt-12">' + esc(b) + '</p>').join('') +
+      shopBlock +
       '</article></div>';
   }
 
@@ -1672,6 +1870,7 @@ function ss(u){ return SRCSET[u] || ''; }
 
 
     if (parts[0] === 'product') { const p = bySlug(parts[1]); if (p) bindProduct(p); }
+    bindSizeHelper();
 
     const nf = $('#newsForm');
     if (nf) nf.addEventListener('submit', e => {
@@ -1743,8 +1942,85 @@ function ss(u){ return SRCSET[u] || ''; }
 
   window.addEventListener('hashchange', () => { closeMenu(); render(); });
 
-  paintChrome();
-  render();
+  /* ---------------- the catalogue the shop actually sells ----------------
+     catalogue.json is written by the admin page. If it cannot be read, or it
+     is not what it should be, the list built into this page is what shows:
+     the shop never opens empty because of a file. */
+  function careList(v) {
+    return (Array.isArray(v) ? v : []).filter(function (x) {
+      return typeof x === 'string' && x.length > 0 && x.length < 200;
+    }).slice(0, 8);
+  }
+  function pick2(o, fb) {
+    const v = (o && typeof o === 'object') ? o : {};
+    return { en: String(v.en || fb.en || ''), ar: String(v.ar || fb.ar || '') };
+  }
+  function applyCatalogue(data) {
+    if (!data || !Array.isArray(data.products)) return;
+    const list = [];
+    data.products.forEach(function (p) {
+      if (!p || typeof p.slug !== 'string' || !/^[a-z0-9-]{2,40}$/.test(p.slug)) return;
+      if (p.visible === false) return;
+      const price = Math.round(Number(p.price));
+      if (!isFinite(price) || price <= 0) return;
+      const old = Math.round(Number(p.old));
+      const sizes = (Array.isArray(p.sizes) ? p.sizes : []).filter(function (x) {
+        return typeof x === 'string' && x.length > 0 && x.length < 12;
+      }).slice(0, 16);
+      list.push({
+        slug: p.slug,
+        cat: ['men', 'women', 'kids'].indexOf(p.cat) > -1 ? p.cat : 'women',
+        badge: p.badge === 'new' || p.badge === 'sale' ? p.badge : null,
+        price: price,
+        old: isFinite(old) && old > price ? old : null,
+        hex: /^#[0-9a-f]{6}$/i.test(String(p.hex || '')) ? p.hex : '#EFE8DA',
+        name: pick2(p.name, { en: p.slug, ar: p.slug }),
+        colour: pick2(p.colour, { en: '', ar: '' }),
+        short: pick2(p.short, { en: '', ar: '' }),
+        fabric: pick2(p.fabric, { en: '', ar: '' }),
+        fit: pick2(p.fit, { en: '', ar: '' }),
+        care: { en: careList(p.care && p.care.en), ar: careList(p.care && p.care.ar) },
+        sizes: sizes.length ? sizes : ['S', 'M', 'L'],
+        shots: (Array.isArray(p.shots) ? p.shots : []).filter(function (x) {
+          return typeof x === 'string' && x.length > 0 && x.length < 300;
+        }).slice(0, 6)
+      });
+    });
+    if (!list.length) return;
+    P = list;
+    CATALOGUE.products = data.products;
+    CATALOGUE.updated = data.updated || null;
+    const st = data.settings;
+    if (st && typeof st === 'object') {
+      CATALOGUE.settings = st;
+      ['whatsapp', 'whatsappDisplay', 'phone', 'phoneDisplay', 'email'].forEach(function (k) {
+        if (typeof st[k] === 'string' && st[k]) BRAND[k] = st[k];
+      });
+      if (typeof st.addressEn === 'string' && st.addressEn) BRAND.address = st.addressEn;
+      if (typeof st.addressAr === 'string' && st.addressAr) BRAND.addressAr = st.addressAr;
+    }
+  }
+
+  let booted = false;
+  function boot() {
+    if (booted) return;
+    booted = true;
+    cleanSavedItems();
+    paintChrome();
+    render();
+  }
+  (function start() {
+    let timer = null;
+    const done = function () { if (timer) clearTimeout(timer); boot(); };
+    let ctl = null;
+    try { ctl = new AbortController(); } catch (e) { ctl = null; }
+    timer = setTimeout(done, 2500);
+    if (typeof fetch !== 'function') { done(); return; }
+    fetch('catalogue.json', { cache: 'no-cache', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .then(function (data) { if (data) { try { applyCatalogue(data); } catch (e) {} } done(); })
+      .catch(function () { done(); });
+  })();
 })();
 
 </script>
