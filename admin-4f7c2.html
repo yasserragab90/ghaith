@@ -1498,9 +1498,12 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
     if (!token) { tab('publish'); toast('محتاج التوكن الأول (تبويب «النشر والتوكن»).'); return; }
     setBusy(true);
     try {
-      draft.updated = new Date().toISOString();
-      draft.version = (Number(draft.version) || 1) + 1;
-      var text = JSON.stringify(draft, null, 2) + '\n';
+      /* the stamp goes on only after GitHub accepts it, so a failed attempt
+         does not leave the admin looking like it has unpublished changes */
+      var next = JSON.parse(JSON.stringify(draft));
+      next.updated = new Date().toISOString();
+      next.version = (Number(draft.version) || 1) + 1;
+      var text = JSON.stringify(next, null, 2) + '\n';
       var url = 'https://api.github.com/repos/' + REPO + '/contents/' + PATH;
       var cur = await fetch(url + '?ref=' + BRANCH, { headers: ghHeaders(token) });
       var sha = null;
@@ -1514,6 +1517,7 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
       var put = await fetch(url, { method: 'PUT', headers: ghHeaders(token), body: JSON.stringify(body) });
       if (!put.ok) throw new Error('جيت هاب رفض النشر (' + put.status + ')');
       var out = await put.json();
+      draft = next;
       base = JSON.parse(JSON.stringify(draft));
       store.set(K.cat, draft); store.set(K.base, base);
       meta = {
