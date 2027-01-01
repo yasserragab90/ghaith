@@ -755,7 +755,7 @@ function ss(u){ return SRCSET[u] || ''; }
      list built into this page is what you see. */
   const CATALOGUE = { settings: null, products: null, updated: null };
   const POSTS = [
-  { slug:'the-name', date:{en:'December 2026', ar:'ديسمبر ٢٠٢٦'},
+  { slug:'the-name', date:{en:'December 2026', ar:'ديسمبر 2026'},
     title:{en:'The name, and why we kept it', ar:'الاسم، ولماذا احتفظنا به'},
     img:'about-rack',
     excerpt:{en:'Ghayth is the rain that arrives after a long wait. Everything we make starts from that word.',
@@ -768,7 +768,7 @@ function ss(u){ return SRCSET[u] || ''; }
           'هذه المعاني الثلاثة هي التكليف كله. التجدّد، لأن القطعة يجب أن تظل جديرة باللبس بعد الموسم الذي أطلقتها. الكرم، لأن الملابس لطف صغير تفعله لنفسك ولمن يراك فيها. والصبر، لأن القماش الجيد يأخذ وقته، والتظاهر بغير ذلك هو طريق الأشياء إلى سلة المهملات.',
           'لذلك نصنع بكميات صغيرة، وبلوحة ألوان لا تطلب الانتباه: عاجي، فحمي، زيتوني، شامبانيا. ونُبقي القطعة حتى ينتهي القماش، ثم نتركها. إن وصلت مبكرًا ستأخذ أول الشيء. وإن وصلت متأخرًا ستأخذ آخره، وهو في رأينا الشراء الأكثر تشويقًا.']}
   },
-  { slug:'cloth-first', date:{en:'December 2026', ar:'ديسمبر ٢٠٢٦'},
+  { slug:'cloth-first', date:{en:'December 2026', ar:'ديسمبر 2026'},
     title:{en:'Cloth first, sketch second', ar:'القماش أولًا، والرسم بعده'},
     img:'d-yarn',
     excerpt:{en:'A drawing can be redrawn in an afternoon. The cloth you chose will decide everything for years.',
@@ -781,7 +781,7 @@ function ss(u){ return SRCSET[u] || ''; }
           'يبدو هذا أبطأ، وهو كذلك. لكنه يُلغي معظم طرق فشل القطعة. حين يكون القماش صحيحًا، يمكن أن تكون القصة بسيطة والتفاصيل قليلة، وتبقى القطعة محسوبة. وحين يكون القماش خاطئًا، لا شيء يُنقذها.',
           'ولهذا أيضًا خطنا قصير. نفضّل سبع قطع ندافع عنها على أربعين لا نستطيع.']}
   },
-  { slug:'care', date:{en:'December 2026', ar:'ديسمبر ٢٠٢٦'},
+  { slug:'care', date:{en:'December 2026', ar:'ديسمبر 2026'},
     title:{en:'How to make a good thing last', ar:'كيف تجعل الشيء الجيد يدوم'},
     img:'d-thread',
     excerpt:{en:'Wash less, dry flat, fold your knits. Three habits that double the life of a garment.',
@@ -810,7 +810,7 @@ function ss(u){ return SRCSET[u] || ''; }
   /* مساعد المقاس. بيقرا من SIZE_TABLES نفسها، فمفيش جدول تاني بيتخالف معاها.
      الحسبة تقريبية: 0.55 من الوزن + 0.5 من الطول ناقص ثابت، والثابت ده هو
      اللي بيربط الرقم بالصدر أو بالوسط اللي في الجدول. الفرق بين مقاس ومقاس
-     في الجدول ٦ سم صدر، وده حوالي ١٠ كيلو، وده اللي بيخلي الحسبة تنفع. */
+     في الجدول 6 سم صدر، وده حوالي 10 كيلو، وده اللي بيخلي الحسبة تنفع. */
   const KID_BANDS = [[98, '2-3Y'], [110, '4-5Y'], [122, '6-7Y'], [134, '8-9Y']];
 
   function kindOf(p) {
@@ -858,8 +858,8 @@ function ss(u){ return SRCSET[u] || ''; }
     const est = Math.round(0.5 * w + 0.5 * h - (kind === 'denim' ? 42 : 30));
     const girths = rows.map(r => Number(r[1]));
     /* المدى اللي المقاس بيناسب من الجسم: الجدول بيقيس القطعة، والقطعة بتوسع
-       ٦ سم عن الجسم، فالقطعة ٩٦ بتناسب صدر جسم من ٨٤ لـ ٩٢. الجينز بيقيس
-       الوسط نفسه، فالمدى حوالين الرقم بـ ٢ سم. */
+       6 سم عن الجسم، فالقطعة 96 بتناسب صدر جسم من 84 لـ 92. الجينز بيقيس
+       الوسط نفسه، فالمدى حوالين الرقم بـ 2 سم. */
     const rangeOf = g => kind === 'denim' ? [g - 2, g + 2] : [g - 12, g - 4];
     const hits = [];
     rows.forEach(function (r, k) {
@@ -1108,7 +1108,7 @@ function ss(u){ return SRCSET[u] || ''; }
   });
   Object.assign(T.ar, {
     heroLine: 'سبع قطع، تُقصّ مرة واحدة، وتبقى حتى ينتهي القماش.',
-    heroNote: 'توصيل مجاني فوق ٢٠٠٠ ج.م · تأكيد الطلبات على واتساب',
+    heroNote: 'توصيل مجاني فوق 2000 ج.م · تأكيد الطلبات على واتساب',
     lookbookLine: 'المجموعة الأولى، مصوّرة على العلّاقة قبل أن يُقص أي شيء.',
     collectionNote: 'صور المنتجات استرشادية حتى يكتمل تصوير الاستوديو.',
     storyShort: 'غيث كلمة عربية للمطر الذي يأتي حين تكون الأرض قد انتظرته. كل شيء هنا يبدأ من هذه الكلمة.',
@@ -1156,13 +1156,10 @@ function ss(u){ return SRCSET[u] || ''; }
   const bySlug = s => P.find(p => p.slug === s);
   /* the labels are cut in Latin (2-3Y) because that is what is sewn into the
      garment; in Arabic the page says it in Arabic */
-  const AR_DIGIT = '٠١٢٣٤٥٦٧٨٩';
-  const arDigits = v => String(v).replace(/[0-9]/g, d => AR_DIGIT[+d]);
   function sizeLabel(sz) {
     const m = /^(\d+)\s*[-–]\s*(\d+)\s*Y$/i.exec(String(sz));
     if (!m) return String(sz);
-    return state.lang === 'ar' ? arDigits(m[1]) + '–' + arDigits(m[2]) + ' سنوات'
-      : m[1] + '–' + m[2] + 'Y';
+    return state.lang === 'ar' ? m[1] + '–' + m[2] + ' سنوات' : m[1] + '–' + m[2] + 'Y';
   }
   /* a saved list can outlive a piece: drop anything the catalogue no longer has,
      and anything that is not a size and a whole quantity */
@@ -1619,7 +1616,7 @@ function ss(u){ return SRCSET[u] || ''; }
       ? (en ? 'The number is the waist it fits: ' : 'المقاس بيقيس الوسط نفسه: ') +
         tb.rows.map(r => r[0] + ' = ' + r[1] + ' ' + (en ? 'cm' : 'سم')).join(' · ')
       : (en ? 'The piece is cut 6 cm wider than the body, so each size fits a body chest of: '
-            : 'القطعة بتوسع ٦ سم عن الجسم، فكل مقاس بيناسب صدر جسم: ') +
+            : 'القطعة بتوسع 6 سم عن الجسم، فكل مقاس بيناسب صدر جسم: ') +
         tb.rows.map(r => r[0] + ' ' + (Number(r[1]) - 12) + '–' + (Number(r[1]) - 4) + ' ' + (en ? 'cm' : 'سم')).join(' · '));
     return '<h2 class="display h3 mt-40">' + esc(title) + '</h2>' +
       '<div class="table-wrap"><table class="size"><thead><tr>' +
@@ -1703,8 +1700,8 @@ function ss(u){ return SRCSET[u] || ''; }
       ['Privacy', 'We collect only what we need to answer you and deliver your order: your name, your phone number, your city and any note you write. That is kept on your own device, in this browser tab only, and it is cleared when you close the tab or confirm the order went out. Nothing is sent to a server and nobody sees it until you open WhatsApp and confirm you sent the message.'],
       ['Terms', 'Prices are in Egyptian pounds and may change without notice. Colours can differ slightly between screens and cloth. Nothing on this site is a binding offer until we confirm your order on WhatsApp.']
     ] : [
-      ['التوصيل', 'تُأكَّد الطلبات على واتساب قبل القص أو التغليف. التوصيل داخل مصر من ٣ إلى ٦ أيام عمل. التوصيل مجاني فوق ٢٠٠٠ ج.م، وما دون ذلك يُحدَّد حسب المحافظة قبل التأكيد. الشحن الدولي يُحدَّد لكل طلب.'],
-      ['الاستبدال', 'يمكن استبدال القطع غير المستعملة ببطاقاتها خلال ١٤ يومًا من الاستلام. راسلنا على واتساب برقم طلبك ونرتّب الاستبدال. القطع المصنوعة خصيصًا لا تُرد إلا إن كان بها عيب.'],
+      ['التوصيل', 'تُأكَّد الطلبات على واتساب قبل القص أو التغليف. التوصيل داخل مصر من 3 إلى 6 أيام عمل. التوصيل مجاني فوق 2000 ج.م، وما دون ذلك يُحدَّد حسب المحافظة قبل التأكيد. الشحن الدولي يُحدَّد لكل طلب.'],
+      ['الاستبدال', 'يمكن استبدال القطع غير المستعملة ببطاقاتها خلال 14 يومًا من الاستلام. راسلنا على واتساب برقم طلبك ونرتّب الاستبدال. القطع المصنوعة خصيصًا لا تُرد إلا إن كان بها عيب.'],
       ['الخصوصية', 'نجمع فقط اللي محتاجينه للرد عليك وتوصيل طلبك: اسمك، ورقم تليفونك، ومدينتك، وأي ملاحظة تكتبها. الحاجات دي بتتحفظ على جهازك أنت، في التاب اللي فاتحه بس، وبتتمسح أول ما تقفل التاب أو تأكد إن الطلب اتبعت. مفيش حاجة بتتبعت لأي سيرفر ولا حد بيشوفها قبل ما تفتح واتساب وتأكد إنك بعتت الرسالة.'],
       ['الشروط', 'الأسعار بالجنيه المصري وقد تتغير دون إشعار. قد تختلف الألوان قليلًا بين الشاشة والقماش. لا شيء في هذا الموقع يُعد عرضًا ملزمًا حتى نؤكد طلبك على واتساب.']
     ];

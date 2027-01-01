@@ -200,12 +200,37 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
 .rc__contact b{display:block;font-family:'Cormorant',Georgia,serif;letter-spacing:.2em;font-size:11pt;margin-bottom:1mm}
 .rc__thanks{margin-top:6mm;text-align:center;font-size:10.5pt;color:#3c3a36}
 
-@page{size:A4;margin:0}
+/* الإيصال الحراري 80 مم: عمود واحد، سطور قصيرة، من غير جداول عريضة */
+.rc--thermal{width:80mm;min-height:0;display:block;padding:4mm 4mm 8mm;font-size:9pt;line-height:1.4}
+.rc--thermal .t-head{text-align:center}
+.rc--thermal .t-mono svg{width:12mm;height:12mm;margin:0 auto;display:block}
+.rc--thermal .t-brand{font-family:'Cormorant',Georgia,serif;letter-spacing:.3em;font-size:13pt;margin-top:1.5mm;line-height:1}
+.rc--thermal .t-brand small{display:block;font-size:6.5pt;letter-spacing:.42em;margin-top:1mm;color:#555}
+.rc--thermal .t-doc{margin-top:2.5mm;font-size:10.5pt;font-weight:700}
+.rc--thermal .t-sep{border-top:1px dashed #999;margin:2.5mm 0}
+.rc--thermal .t-row{display:flex;justify-content:space-between;gap:3mm;padding:.5mm 0;font-size:9pt}
+.rc--thermal .t-row span{color:#555;flex:none}
+.rc--thermal .t-row b{font-weight:400;text-align:end}
+.rc--thermal .t-item{margin:1.8mm 0}
+.rc--thermal .t-item__name{font-size:9pt;font-weight:700}
+.rc--thermal .t-item__line{display:flex;justify-content:space-between;gap:2mm;font-size:8.5pt;color:#333}
+.rc--thermal .t-row--grand{border-top:1pt solid #000;margin-top:1.5mm;padding-top:1.5mm;font-size:11.5pt;font-weight:700}
+.rc--thermal .t-row--grand span{color:#000;font-weight:700}
+.rc--thermal .t-words{font-size:8pt;line-height:1.55;text-align:center;margin:1.5mm 0 2mm}
+.rc--thermal .t-note{font-size:8.5pt;text-align:center}
+.rc--thermal .t-qr{text-align:center;margin:2mm 0}
+.rc--thermal .t-qr svg{width:26mm;height:26mm;margin:0 auto;display:block}
+.rc--thermal .t-qr div{font-size:7.5pt;color:#555;margin-top:1mm}
+.rc--thermal .t-foot{text-align:center;font-size:8pt;color:#333;margin-top:2mm;line-height:1.7}
+.rc__totals .words{font-size:9.5pt;color:#3c3a36;border-top:.5pt solid #e2ddcf;padding-top:1.5mm;margin-top:1mm;text-align:start}
+
 @media print{
   html,body{background:#fff}
   .bar,.tabs,main,.sheet,.toast{display:none!important}
   .receipt-wrap{display:block!important}
-  .rc{width:auto;min-height:auto;padding:14mm 14mm 10mm;box-shadow:none}
+  .rc{box-shadow:none}
+  .rc--a4{width:auto;min-height:auto;padding:14mm 14mm 10mm}
+  .rc--thermal{width:80mm;padding:3mm 3mm 6mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 .cardprev canvas{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
@@ -213,12 +238,27 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
 .seg{display:inline-flex;border:1px solid var(--line2);background:#fff}
 .seg button{border:0;background:none;padding:8px 12px;cursor:pointer;font-size:13px;color:var(--muted)}
 .seg button.on{background:var(--ink);color:var(--cream)}
+.chead,.crow{display:grid;grid-template-columns:1.2fr 1.4fr 70px 110px 100px 90px;gap:8px;align-items:center}
+.chead{font-size:11px;color:var(--muted);letter-spacing:.1em;padding:6px 10px;border-bottom:1px solid var(--line)}
+.crow{background:#fff;border:1px solid var(--line);border-radius:2px;padding:9px 10px;margin-top:6px;font-size:13.5px}
+.crow__name b{display:block;font-weight:400}
+.crow__name span{display:block;font-size:12px;color:var(--muted)}
+.crow__addr{font-size:12.5px;color:#4a4740}
+.crow__num b{display:block;font-family:'Cormorant',serif;font-size:15px}
+.crow__num span{display:block;font-size:10.5px;color:var(--muted)}
+.crow__act{text-align:end}
+@media(max-width:860px){
+  .chead{display:none}
+  .crow{grid-template-columns:1fr 1fr;grid-template-areas:"name act" "addr addr" "num num"}
+  .crow__name{grid-area:name}.crow__addr{grid-area:addr}.crow__num{grid-area:num}.crow__act{grid-area:act}
+}
 .toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(-50%);background:var(--ink);
   color:var(--cream);padding:10px 16px;border-radius:3px;font-size:13.5px;z-index:90;opacity:0;pointer-events:none;
   transition:opacity .2s;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 
 </style>
+<style id="pageRule">@page{size:80mm auto;margin:0}</style>
 </head>
 <body>
 <header class="bar">
@@ -236,6 +276,7 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
 <nav class="tabs" id="tabs">
   <button data-tab="products" class="on">القطع <i id="cntProducts">0</i></button>
   <button data-tab="orders">الطلبات والإيصال</button>
+  <button data-tab="customers">العملاء <i id="cntCustomers">0</i></button>
   <button data-tab="cards">كروت السوشيال</button>
   <button data-tab="settings">بيانات المتجر</button>
   <button data-tab="publish">النشر والتوكن</button>
@@ -273,11 +314,29 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
     <p class="hint">الطلبات بتتسجل على الجهاز ده بس، مفيش سيرفر بيحفظها. نزّل نسخة احتياطية من «بيانات المتجر» كل فترة.</p>
   </section>
 
+  <!-- ---------------- العملاء ---------------- -->
+  <section id="pane-customers" class="hidden">
+    <div class="card">
+      <span class="eyebrow">العملاء</span>
+      <h2>قايمة العملاء</h2>
+      <p class="hint" style="margin:0 0 10px">القايمة دي بتتبني لوحدها من الطلبات اللي انت سجلتها في اللوحة. الموقع مش بيجمع أي رقم من الزوار، ومفيش حاجة بتتبعت لحد من هنا.</p>
+      <div class="toolbar">
+        <input type="text" id="cq" placeholder="ابحث بالاسم أو الرقم…">
+        <button class="btn btn--sm" id="expCustomers">نزّل العملاء (Excel)</button>
+        <button class="btn btn--sm" id="expOrders">نزّل الطلبات (Excel)</button>
+        <button class="btn btn--sm" id="expBoth">نزّل الاتنين</button>
+      </div>
+      <div class="chead"><span>العميل</span><span>العنوان</span><span>الطلبات</span><span>الإجمالي</span><span>آخر طلب</span><span></span></div>
+      <div id="clist"></div>
+      <p class="hint">الإرسال الجماعي مش هنا: قايمة البث بتتعمل من تطبيق واتساب على تليفونك، وكل عميل بتفتحله واتساب من صفه برسالة جاهزة.</p>
+    </div>
+  </section>
+
   <!-- ---------------- كروت السوشيال ---------------- -->
   <section id="pane-cards" class="hidden">
     <div class="card">
       <span class="eyebrow">كارت إنستجرام</span>
-      <h2>كارت ١٠٨٠×١٠٨٠</h2>
+      <h2>كارت 1080×1080</h2>
       <p class="hint" style="margin:0 0 10px">اختار القطعة، اختار الشكل، ونزّل الكارت أو الستوري جاهز.</p>
       <div class="toolbar">
         <select id="cardProduct" style="flex:1"></select>
@@ -290,11 +349,11 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
       <div class="grid2" style="margin-top:10px;align-items:start">
         <div>
           <div class="cardprev" id="prevSquare"></div>
-          <div class="oactions" style="margin-top:10px"><button class="btn btn--solid" id="dlSquare">نزّل الكارت ١٠٨٠×١٠٨٠</button></div>
+          <div class="oactions" style="margin-top:10px"><button class="btn btn--solid" id="dlSquare">نزّل الكارت 1080×1080</button></div>
         </div>
         <div>
           <div class="cardprev cardprev--story" id="prevStory"></div>
-          <div class="oactions" style="margin-top:10px"><button class="btn btn--solid" id="dlStory">نزّل الستوري ١٠٨٠×١٩٢٠</button></div>
+          <div class="oactions" style="margin-top:10px"><button class="btn btn--solid" id="dlStory">نزّل الستوري 1080×1920</button></div>
         </div>
       </div>
     </div>
@@ -344,7 +403,7 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
         <button class="btn" id="downloadBtn">تنزيل catalogue.json</button>
         <a class="btn" id="liveLink" href="https://yasserragab90.github.io/ghaith/" target="_blank" rel="noopener">افتح المتجر</a>
       </div>
-      <p class="hint">النشر بياخد من ٣٠ لـ ٦٠ ثانية، وبعدها المتجر بيعرض التغيير لكل الناس.</p>
+      <p class="hint">النشر بياخد من 30 لـ 60 ثانية، وبعدها المتجر بيعرض التغيير لكل الناس.</p>
     </div>
 
     <div class="card">
@@ -676,7 +735,7 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
 </script>
 <script>
 /* كروت غيث: بتتعمل جوه الصفحة على canvas، وبينزل منها PNG.
-   فورمتين: الكارت ١٠٨٠×١٠٨٠ والستوري ١٠٨٠×١٩٢٠، وشكلين: صورة أولًا أو اللوجو أولًا.
+   فورمتين: الكارت 1080×1080 والستوري 1080×1920، وشكلين: صورة أولًا أو اللوجو أولًا.
    مفيش خدمة برّه ومفيش رفع: الصورة من صور المتجر، والخطوط خطوط المتجر. */
 (function (root) {
   'use strict';
@@ -816,8 +875,8 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
     return {
       w: w, h: h, small: w < 900,
       note: w >= 1080 ? 'الصورة ' + w + '×' + h + ' — كفاية للكادر.'
-        : (w >= 900 ? 'الصورة ' + w + '×' + h + ' — مقبولة، هتبان أنعم شوية في ١٠٨٠.'
-          : 'الصورة ' + w + '×' + h + ' — صغيرة على ١٠٨٠، الكارت هيبان مش واضح. استنى صورة أكبر.')
+        : (w >= 900 ? 'الصورة ' + w + '×' + h + ' — مقبولة، هتبان أنعم شوية في 1080.'
+          : 'الصورة ' + w + '×' + h + ' — صغيرة على 1080، الكارت هيبان مش واضح. استنى صورة أكبر.')
     };
   }
 
@@ -847,6 +906,270 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
   }
 
   root.Card = { render: render, toBlob: toBlob, fileName: fileName, loadImage: loadImage, quality: quality };
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+<script>
+/* الأرقام بالحروف: صيغة الإيصال المصري — «فقط ألف وثمانمائة وأربعون جنيهًا
+   مصريًا لا غير». المفرد والمثنى والجمع على القاعدة، والمئات والآلاف. */
+(function (root) {
+  'use strict';
+
+  var ONES = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
+  var TEENS = ['عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر',
+    'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+  var TENS = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+  var HUNDREDS = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+
+  function under100(n) {
+    if (n === 0) return '';
+    if (n <= 10) return ONES[n] || 'عشرة';
+    if (n < 20) return TEENS[n - 10];
+    var t = Math.floor(n / 10), u = n % 10;
+    return u ? ONES[u] + ' و' + TENS[t] : TENS[t];
+  }
+
+  function under1000(n) {
+    var h = Math.floor(n / 100), r = n % 100, out = [];
+    if (h) out.push(HUNDREDS[h]);
+    if (r) out.push(under100(r));
+    return out.join(' و');
+  }
+
+  /* اسم المعدود بيتغير مع الرقم: ألف/ألفان/آلاف/ألفًا */
+  function scale(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return few;
+    return many;
+  }
+
+  function group(n) {
+    if (n === 1) return '';
+    if (n === 2) return '';
+    if (n <= 10) return ONES[n];
+    if (n < 20) return TEENS[n - 10];
+    var t = Math.floor(n / 10), u = n % 10;
+    return u ? ONES[u] + ' و' + TENS[t] : TENS[t];
+  }
+
+  function intWords(n) {
+    if (n === 0) return 'صفر';
+    var parts = [];
+    var millions = Math.floor(n / 1000000);
+    var thousands = Math.floor((n % 1000000) / 1000);
+    var rest = n % 1000;
+
+    if (millions) {
+      if (millions === 1) parts.push('مليون');
+      else if (millions === 2) parts.push('مليونان');
+      else if (millions <= 10) parts.push(group(millions) + ' ملايين');
+      else parts.push(under1000(millions) + ' مليون');
+    }
+    if (thousands) {
+      if (thousands === 1) parts.push('ألف');
+      else if (thousands === 2) parts.push('ألفان');
+      else if (thousands <= 10) parts.push(group(thousands) + ' آلاف');
+      else parts.push(under1000(thousands) + ' ألف');
+    }
+    if (rest) parts.push(under1000(rest));
+    return parts.join(' و');
+  }
+
+  /* الجنيه والقرش: 1 جنيه واحد، 2 جنيهان، 3 جنيهات، 11 جنيهًا */
+  function pounds(n) {
+    if (n === 0) return '';
+    if (n === 1) return 'جنيه واحد';
+    if (n === 2) return 'جنيهان';
+    if (n <= 10) return intWords(n) + ' جنيهات';
+    if (n % 100 === 0) return intWords(n) + ' جنيه';
+    return intWords(n) + ' جنيهًا مصريًا';
+  }
+
+  function piastres(n) {
+    if (n === 0) return '';
+    if (n === 1) return 'قرش واحد';
+    if (n === 2) return 'قرشان';
+    if (n <= 10) return intWords(n) + ' قروش';
+    return intWords(n) + ' قرشًا';
+  }
+
+  /* النص الكامل زي ما بيتطبع على الإيصال */
+  function money(total) {
+    var value = Math.round(Number(total || 0) * 100) / 100;
+    if (!isFinite(value) || value < 0) value = 0;
+    var whole = Math.floor(value);
+    var frac = Math.round((value - whole) * 100);
+    if (frac === 100) { whole += 1; frac = 0; }
+    var text;
+    if (whole === 0 && frac === 0) text = 'صفر جنيه';
+    else if (whole === 0) text = piastres(frac);
+    else text = pounds(whole) + (frac ? ' و' + piastres(frac) : '');
+    return 'فقط ' + text + ' لا غير';
+  }
+
+  root.ArWords = { money: money, number: intWords, pounds: pounds };
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+<script>
+/* ملف Excel حقيقي (.xlsx) من غير أي مكتبة: الـ xlsx ملف مضغوط فيه XML،
+   والكتابة من غير ضغط (store) مقبولة في Excel وNumbers وGoogle Sheets. */
+(function (root) {
+  'use strict';
+
+  var CRC = (function () {
+    var t = new Int32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    var c = -1;
+    for (var i = 0; i < bytes.length; i++) c = CRC[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ -1) >>> 0;
+  }
+
+  function utf8(str) {
+    return new TextEncoder().encode(str);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+
+  function colName(i) {
+    var s = '';
+    i += 1;
+    while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); }
+    return s;
+  }
+
+  function sheetXml(rows) {
+    var out = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+    rows.forEach(function (row, r) {
+      out += '<row r="' + (r + 1) + '">';
+      row.forEach(function (cell, c) {
+        var ref = colName(c) + (r + 1);
+        if (cell == null || cell === '') return;
+        if (typeof cell === 'number' && isFinite(cell)) {
+          out += '<c r="' + ref + '"><v>' + cell + '</v></c>';
+        } else {
+          out += '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + esc(cell) + '</t></is></c>';
+        }
+      });
+      out += '</row>';
+    });
+    return out + '</sheetData></worksheet>';
+  }
+
+  /* zip بسيط: رؤوس محلية + دليل مركزي، من غير ضغط */
+  function zip(files) {
+    var chunks = [], central = [], offset = 0;
+    files.forEach(function (f) {
+      var name = utf8(f.name), data = f.data, crc = crc32(data);
+      var local = new Uint8Array(30 + name.length);
+      var dv = new DataView(local.buffer);
+      dv.setUint32(0, 0x04034b50, true);
+      dv.setUint16(4, 20, true);
+      dv.setUint16(6, 0x0800, true);      /* UTF-8 names */
+      dv.setUint16(8, 0, true);           /* stored */
+      dv.setUint16(10, 0, true);
+      dv.setUint16(12, 0, true);
+      dv.setUint32(14, crc, true);
+      dv.setUint32(18, data.length, true);
+      dv.setUint32(22, data.length, true);
+      dv.setUint16(26, name.length, true);
+      dv.setUint16(28, 0, true);
+      local.set(name, 30);
+      chunks.push(local, data);
+
+      var cen = new Uint8Array(46 + name.length);
+      var cv = new DataView(cen.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      cen.set(name, 46);
+      central.push(cen);
+
+      offset += local.length + data.length;
+    });
+    var centralSize = central.reduce(function (s, c) { return s + c.length; }, 0);
+    var end = new Uint8Array(22);
+    var ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    var all = chunks.concat(central, [end]);
+    var total = all.reduce(function (s, c) { return s + c.length; }, 0);
+    var out = new Uint8Array(total), at = 0;
+    all.forEach(function (c) { out.set(c, at); at += c.length; });
+    return out;
+  }
+
+  /* sheets: [{name:'الطلبات', rows:[[...],[...]]}] */
+  function build(sheets) {
+    var files = [];
+    var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      sheets.map(function (s, i) {
+        return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ' +
+          'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+      }).join('') + '</Types>';
+    var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+      '</Relationships>';
+    var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+      sheets.map(function (s, i) {
+        return '<sheet name="' + esc(String(s.name || ('Sheet' + (i + 1))).slice(0, 31)) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+      }).join('') + '</sheets></workbook>';
+    var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      sheets.map(function (s, i) {
+        return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" ' +
+          'Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+      }).join('') + '</Relationships>';
+
+    files.push({ name: '[Content_Types].xml', data: utf8(ct) });
+    files.push({ name: '_rels/.rels', data: utf8(rels) });
+    files.push({ name: 'xl/workbook.xml', data: utf8(wb) });
+    files.push({ name: 'xl/_rels/workbook.xml.rels', data: utf8(wbRels) });
+    sheets.forEach(function (s, i) {
+      files.push({ name: 'xl/worksheets/sheet' + (i + 1) + '.xml', data: utf8(sheetXml(s.rows)) });
+    });
+    return new Blob([zip(files)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+
+  root.XLSX = { build: build };
 })(typeof self !== 'undefined' ? self : this);
 
 </script>
@@ -911,7 +1234,7 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
     var el = $('#state');
     if (!draft) { el.innerHTML = '<span class="dot"></span>' + (note || 'جارٍ التحميل…'); return; }
     var d = dirty();
-    var when = meta.lastPublishedAt ? new Date(meta.lastPublishedAt).toLocaleString('ar-EG') : 'لسه';
+    var when = meta.lastPublishedAt ? new Date(meta.lastPublishedAt).toLocaleString('ar-EG-u-nu-latn') : 'لسه';
     el.innerHTML = '<span class="dot ' + (d ? 'dot--dirty' : 'dot--live') + '"></span>' +
       (d ? '<b>فيه تغييرات مش منشورة</b>' : 'كله منشور') +
       ' · آخر نشر: ' + esc(when) + ' · ' + draft.products.length + ' قطعة' +
@@ -923,9 +1246,10 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
   /* ---------------- tabs ---------------- */
   function tab(name) {
     $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === name); });
-    ['products', 'orders', 'cards', 'settings', 'publish'].forEach(function (t) {
+    ['products', 'orders', 'customers', 'cards', 'settings', 'publish'].forEach(function (t) {
       $('#pane-' + t).classList.toggle('hidden', t !== name);
     });
+    if (name === 'customers') renderCustomers();
     if (name === 'cards') renderCards();
     if (name === 'publish') renderPublish();
     if (name === 'settings') fillSettings();
@@ -1158,6 +1482,7 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
   function renderOrders() {
     $('#olist').innerHTML = orders.length ? orders.map(orderRow).join('')
       : '<p class="hint" style="padding:10px">مفيش طلبات مسجلة.</p>';
+    if ($('#clist')) renderCustomers();
     if (!current) { $('#oedit').innerHTML = '<p class="hint">اختار طلب من القايمة، أو اعمل طلب جديد.</p>'; return; }
     var o = current;
     var prodOpts = draft.products.map(function (p) {
@@ -1212,7 +1537,8 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
         '<button class="btn btn--sm" id="o_parse">اقرأ</button></div></details>' +
       '<div class="oactions">' +
         '<button class="btn btn--solid" id="o_save">حفظ الطلب</button>' +
-        '<button class="btn" id="o_print">طباعة الإيصال</button>' +
+        '<button class="btn btn--solid" id="o_print">طباعة حرارية 80</button>' +
+        '<button class="btn" id="o_print_a4">طباعة A4</button>' +
         (orders.some(function (x) { return x.id === o.id; }) ? '<button class="btn btn--danger" id="o_del">حذف الطلب</button>' : '') +
       '</div>';
   }
@@ -1289,23 +1615,89 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
       : 'مقدرتش أقرأ قطع من الرسالة. ضيفها يدوي.');
   }
 
-  /* ---------------- the receipt ---------------- */
+  /* ---------------- الإيصال ----------------
+     نسختين: حرارية 80 مم زي ماكينة الكاشير (الافتراضي)، وA4 لو مفيش حرارية.
+     الاتنين من نفس البيانات، والأرقام كلها لاتينية، والمبلغ مكتوب بالحروف تحت
+     الإجمالي. */
   var MONO = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square">' +
     '<path d="M79.5 21.5A41 41 0 1 0 79.5 78.5"/><path d="M70.9 29.8A29 29 0 1 0 70.9 70.2"/>' +
     '<line x1="73" y1="50" x2="46" y2="50"/></g></svg>';
   var METHODS = { cod: 'كاش عند الاستلام', bank: 'تحويل بنكي', wallet: 'محفظة إلكترونية', other: 'طريقة تانية' };
 
-  function receiptHtml(o) {
+  function dateText(o) {
+    var d = o.date ? new Date(o.date + 'T12:00:00') : new Date();
+    return d.toLocaleDateString('ar-EG-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  function words(total) {
+    try { return ArWords.money(total); } catch (e) { return ''; }
+  }
+  function itemName(it) {
+    var p = draft.products.filter(function (x) { return x.slug === it.slug; })[0];
+    return p ? (p.name.ar || p.name.en || it.slug) : it.slug;
+  }
+  function itemColour(it) {
+    var p = draft.products.filter(function (x) { return x.slug === it.slug; })[0];
+    return (p && p.colour && p.colour.ar) || '';
+  }
+
+  /* الحرارية: عمود واحد، سطور قصيرة، فواصل بخط متقطع، والمبلغ بالحروف */
+  function receiptThermal(o) {
     var st = S();
     var qr = '';
     try { qr = QR.svg(LIVE, { quiet: 2 }); } catch (e) { qr = ''; }
-    var d = o.date ? new Date(o.date + 'T12:00:00') : new Date();
-    var dateStr = d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+    var items = (o.items || []).map(function (it, i) {
+      var col = itemColour(it);
+      return '<div class="t-item">' +
+        '<div class="t-item__name">' + esc(itemName(it)) + (col ? ' — ' + esc(col) : '') + '</div>' +
+        '<div class="t-item__line"><span>مقاس ' + esc(it.size) + '</span>' +
+        '<span>' + esc(it.qty) + ' × ' + Number(it.price || 0).toLocaleString('en-US') + ' = ' +
+        money((Number(it.qty) || 0) * (Number(it.price) || 0)) + '</span></div>' +
+        '</div>';
+    }).join('');
+    function row(label, value, cls) {
+      return '<div class="t-row' + (cls ? ' ' + cls : '') + '"><span>' + label + '</span><b>' + value + '</b></div>';
+    }
+    return '' +
+      '<div class="t-head">' +
+        '<div class="t-mono">' + MONO + '</div>' +
+        '<div class="t-brand">GHAITH<small>BY A&amp;Y</small></div>' +
+        '<div class="t-doc">إيصال طلب</div>' +
+      '</div>' +
+      '<div class="t-sep"></div>' +
+      row('رقم الطلب', '<span dir="ltr">' + esc(o.no) + '</span>') +
+      row('التاريخ', esc(dateText(o))) +
+      row('الدفع', esc(METHODS[o.method] || '')) +
+      '<div class="t-sep"></div>' +
+      row('العميل', esc(o.name || '—')) +
+      row('تليفون', '<span dir="ltr">' + esc(o.phone || '—') + '</span>') +
+      (o.city || o.address ? row('العنوان', esc([o.city, o.address].filter(Boolean).join('، '))) : '') +
+      '<div class="t-sep"></div>' +
+      (items || '<div class="t-item__name">مفيش قطع</div>') +
+      '<div class="t-sep"></div>' +
+      row('القطع', money(subtotal(o))) +
+      row('التوصيل', money(o.delivery || 0)) +
+      (Number(o.discount) ? row('خصم', '− ' + money(o.discount)) : '') +
+      '<div class="t-row t-row--grand"><span>الإجمالي</span><b>' + money(grand(o)) + '</b></div>' +
+      '<div class="t-words">' + esc(words(grand(o))) + '</div>' +
+      row('مدفوع', money(o.paid || 0)) +
+      row('المتبقي', money(due(o))) +
+      (o.note ? '<div class="t-sep"></div><div class="t-note">' + esc(o.note) + '</div>' : '') +
+      '<div class="t-sep"></div>' +
+      '<div class="t-qr">' + qr + '<div>امسح الرمز للوصول للمتجر</div></div>' +
+      '<div class="t-foot">' +
+        '<div dir="ltr">' + esc(st.whatsappDisplay || '') + (st.phoneDisplay ? ' · ' + esc(st.phoneDisplay) : '') + '</div>' +
+        '<div>شكرًا لثقتك في غيث</div>' +
+      '</div>';
+  }
+
+  /* A4: لما مفيش حرارية في محل الهدوم */
+  function receiptA4(o) {
+    var st = S();
+    var qr = '';
+    try { qr = QR.svg(LIVE, { quiet: 2 }); } catch (e) { qr = ''; }
     var rows = (o.items || []).map(function (it, i) {
-      var p = draft.products.filter(function (x) { return x.slug === it.slug; })[0];
-      var nm = p ? (p.name.ar || p.name.en) : it.slug;
       return '<tr><td class="num" style="width:9mm">' + (i + 1) + '</td>' +
-        '<td class="nm">' + esc(nm) + '<span class="sz">' + esc((p && p.colour && p.colour.ar) || '') + '</span></td>' +
+        '<td class="nm">' + esc(itemName(it)) + '<span class="sz">' + esc(itemColour(it)) + '</span></td>' +
         '<td style="width:18mm">' + esc(it.size) + '</td>' +
         '<td class="num" style="width:16mm">' + esc(it.qty) + '</td>' +
         '<td class="num" style="width:26mm">' + money(it.price) + '</td>' +
@@ -1318,8 +1710,8 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
         '<div class="rc__title"><b>إيصال طلب</b><span>ORDER RECEIPT</span></div>' +
       '</div>' +
       '<div class="rc__meta">' +
-        '<div><b>رقم الطلب</b><span style="font-family:Cormorant,serif;letter-spacing:.08em">' + esc(o.no) + '</span></div>' +
-        '<div><b>التاريخ</b><span>' + esc(dateStr) + '</span></div>' +
+        '<div><b>رقم الطلب</b><span style="font-family:Cormorant,serif;letter-spacing:.08em" dir="ltr">' + esc(o.no) + '</span></div>' +
+        '<div><b>التاريخ</b><span>' + esc(dateText(o)) + '</span></div>' +
         '<div><b>الدفع</b><span>' + esc(METHODS[o.method] || '') + '</span></div>' +
       '</div>' +
       '<div class="rc__cust">' +
@@ -1336,6 +1728,7 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
         '<div><span class="lbl">التوصيل</span><span>' + money(o.delivery || 0) + '</span></div>' +
         (Number(o.discount) ? '<div><span class="lbl">خصم</span><span>− ' + money(o.discount) + '</span></div>' : '') +
         '<div class="big"><span>الإجمالي</span><span>' + money(grand(o)) + '</span></div>' +
+        '<div class="words"><span>' + esc(words(grand(o))) + '</span></div>' +
         '<div><span class="lbl">مدفوع</span><span>' + money(o.paid || 0) + '</span></div>' +
         '<div><span class="lbl">المتبقي</span><span>' + money(due(o)) + '</span></div>' +
         '<div><span class="lbl">الحالة</span><span>' + (due(o) > 0 ? (Number(o.paid) ? 'مدفوع جزئيًا' : 'غير مدفوع') : 'مدفوع بالكامل') + '</span></div>' +
@@ -1350,15 +1743,19 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
           '<span style="font-size:9pt;color:#6a655c;max-width:62mm;display:inline-block">' + esc(st.addressAr || '') + '</span>' +
         '</div>' +
         '<div class="rc__qr">' + qr + '<p>امسح الرمز للوصول للمتجر<br><span dir="ltr" style="font-size:8pt">' + esc(LIVE.replace('https://', '')) + '</span></p></div>' +
-      '</div>' +
-      '<div class="rc__terms">الاستبدال خلال ١٤ يومًا للقطع غير المستعملة وبطاقاتها عليها. الأسعار بالجنيه المصري. الإيصال بيوثق الطلب اللي اتأكد على واتساب.</div>';
+      '</div>';
   }
-  function printOrder() {
+
+  function printOrder(mode) {
     readOrderFields();
     if (!current.items.length) { toast('الإيصال فاضي: ضيف قطعة الأول'); return; }
     if (!current.name && !current.phone) { toast('اكتب اسم العميل أو تليفونه'); return; }
-    $('#receipt').innerHTML = receiptHtml(current);
-    setTimeout(function () { window.print(); }, 120);
+    var thermal = mode !== 'a4';
+    var el = $('#receipt');
+    el.className = 'rc ' + (thermal ? 'rc--thermal' : 'rc--a4');
+    el.innerHTML = thermal ? receiptThermal(current) : receiptA4(current);
+    $('#pageRule').textContent = thermal ? '@page{size:80mm auto;margin:0}' : '@page{size:A4;margin:0}';
+    setTimeout(function () { window.print(); }, 150);
   }
   /* ---------------- كروت السوشيال ---------------- */
   var cardSlug = null, cardLayout = 'image';
@@ -1442,6 +1839,116 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
       renderCards();
     }
   });
+  /* ---------------- العملاء ----------------
+     القايمة بتتبني من الطلبات اللي هو سجلها بنفسه. مفيش حاجة بتتجمع من زوار
+     الموقع، ومفيش إرسال جماعي هنا. */
+  var custQuery = '';
+
+  function phoneKey(v) {
+    return String(v || '').replace(/[^0-9]/g, '');
+  }
+  function waNumber(v) {
+    var d = phoneKey(v);
+    if (!d) return '';
+    if (d.indexOf('20') === 0 && d.length >= 12) return d;
+    if (d.charAt(0) === '0') return '20' + d.slice(1);
+    if (d.length === 10 && d.charAt(0) === '1') return '20' + d;
+    return d;
+  }
+  function customers() {
+    var map = {}, list = [];
+    orders.forEach(function (o) {
+      var key = phoneKey(o.phone);
+      if (!key) return;
+      var c = map[key];
+      if (!c) { c = map[key] = { key: key, phone: o.phone || '', name: '', city: '', address: '', count: 0, total: 0, last: '' }; list.push(c); }
+      c.count += 1;
+      c.total += grand(o);
+      var d = o.date || '';
+      if (d >= c.last) {
+        c.last = d;
+        if (o.name) c.name = o.name;
+        c.phone = o.phone || c.phone;
+        c.city = o.city || '';
+        c.address = o.address || '';
+      }
+    });
+    list.sort(function (a, b) { return (b.last || '').localeCompare(a.last || ''); });
+    return list;
+  }
+
+  function customerRow(c) {
+    var wa = waNumber(c.phone);
+    var msg = 'مرحبًا ' + (c.name || '') + '، معاك غيث للملابس. تحب أبعتلك الجديد؟ ' + LIVE;
+    return '<div class="crow">' +
+      '<div class="crow__name"><b>' + esc(c.name || 'بدون اسم') + '</b>' +
+        '<span dir="ltr">' + esc(c.phone) + '</span></div>' +
+      '<div class="crow__addr">' + esc([c.city, c.address].filter(Boolean).join('، ') || '—') + '</div>' +
+      '<div class="crow__num"><b>' + c.count + '</b><span>طلب</span></div>' +
+      '<div class="crow__num"><b>' + money(c.total) + '</b><span>إجمالي</span></div>' +
+      '<div class="crow__num"><b>' + esc(c.last || '—') + '</b><span>آخر طلب</span></div>' +
+      '<div class="crow__act">' + (wa
+        ? '<a class="btn btn--sm" href="https://wa.me/' + esc(wa) + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">واتساب</a>'
+        : '<span class="hint">مفيش رقم</span>') + '</div>' +
+      '</div>';
+  }
+
+  function renderCustomers() {
+    var box = $('#clist');
+    if (!box || !draft) return;
+    var all = customers();
+    var q = custQuery.trim().toLowerCase();
+    var qd = phoneKey(q);
+    var list = q ? all.filter(function (c) {
+      return (c.name || '').toLowerCase().indexOf(q) > -1 || (qd && phoneKey(c.phone).indexOf(qd) > -1);
+    }) : all;
+    $('#cntCustomers').textContent = all.length;
+    box.innerHTML = list.length ? list.map(customerRow).join('')
+      : '<p class="hint" style="padding:10px">' + (all.length ? 'مفيش عميل مطابق.' : 'لسه مفيش عملاء: أول ما تسجل طلب برقم تليفون، العميل يظهر هنا.') + '</p>';
+  }
+
+  function ordersSheet() {
+    var rows = [['رقم الطلب', 'التاريخ', 'العميل', 'التليفون', 'المدينة', 'العنوان', 'القطع', 'القطع (ج.م)', 'التوصيل', 'خصم', 'الإجمالي', 'مدفوع', 'المتبقي', 'الدفع', 'ملاحظات']];
+    orders.forEach(function (o) {
+      var items = (o.items || []).map(function (it) {
+        return it.qty + ' × ' + itemName(it) + ' (' + it.size + ')';
+      }).join(' | ');
+      rows.push([o.no || '', o.date || '', o.name || '', o.phone || '', o.city || '', o.address || '',
+        items, subtotal(o), Number(o.delivery) || 0, Number(o.discount) || 0, grand(o),
+        Number(o.paid) || 0, due(o), METHODS[o.method] || '', o.note || '']);
+    });
+    return rows;
+  }
+  function customersSheet() {
+    var rows = [['العميل', 'التليفون', 'المدينة', 'العنوان', 'عدد الطلبات', 'إجمالي الشراء (ج.م)', 'آخر طلب']];
+    customers().forEach(function (c) {
+      rows.push([c.name || '', c.phone || '', c.city || '', c.address || '', c.count, Math.round(c.total), c.last || '']);
+    });
+    return rows;
+  }
+
+  function exportBook(which) {
+    var sheets = [];
+    if (which !== 'orders') sheets.push({ name: 'العملاء', rows: customersSheet() });
+    if (which !== 'customers') sheets.push({ name: 'الطلبات', rows: ordersSheet() });
+    var blob = XLSX.build(sheets);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ghaith-' + (which === 'orders' ? 'orders' : (which === 'customers' ? 'customers' : 'customers-orders')) +
+      '-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    toast('اتنزّل: ' + a.download);
+  }
+
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'cq') { custQuery = e.target.value; renderCustomers(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.id === 'expCustomers') { exportBook('customers'); return; }
+    if (e.target.id === 'expOrders') { exportBook('orders'); return; }
+    if (e.target.id === 'expBoth') { exportBook('both'); return; }
+  });
   /* ---------------- settings ---------------- */
   var SETTINGS_FIELDS = ['companyAr', 'companyEn', 'whatsapp', 'whatsappDisplay', 'phone', 'phoneDisplay',
     'email', 'addressAr', 'addressEn', 'regNo', 'taxNo', 'freeOver'];
@@ -1486,7 +1993,7 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
       : '<span class="bad">مفيش توكن. النشر والتوكن لسه مش متظبطين.</span>';
     $('#pubHead').textContent = meta.lastPublishedAt ? 'آخر نشر' : 'لسه محصلش نشر من اللوحة';
     $('#pubState').innerHTML = (meta.lastPublishedAt
-      ? 'نشرت في ' + esc(new Date(meta.lastPublishedAt).toLocaleString('ar-EG')) + ' · ' +
+      ? 'نشرت في ' + esc(new Date(meta.lastPublishedAt).toLocaleString('ar-EG-u-nu-latn')) + ' · ' +
         (meta.lastCommit ? '<a href="' + esc(meta.lastCommit) + '" target="_blank" rel="noopener">شوف التغيير على جيت هاب</a>' : '')
       : 'المتجر شغال بالنسخة اللي في المستودع. أول نشر من هنا هيبدأ التتبع.')
       + (draft ? '<br>النسخة المحلية: ' + draft.products.length + ' قطعة' + (dirty() ? ' · <b>فيه تغييرات مش منشورة</b>' : ' · مطابقة للمنشور') : '');
@@ -1696,7 +2203,8 @@ input[type=number]{font-family:'Cormorant',serif;font-size:17px;font-weight:500}
       renderOrders(); return;
     }
     if (e.target.id === 'o_save') { saveOrder(); return; }
-    if (e.target.id === 'o_print') { printOrder(); return; }
+    if (e.target.id === 'o_print') { printOrder('thermal'); return; }
+    if (e.target.id === 'o_print_a4') { printOrder('a4'); return; }
     if (e.target.id === 'o_parse') { parsePaste($('#o_paste').value); return; }
     if (e.target.id === 'o_del' && current) {
       if (!confirm('تحذف الطلب ' + current.no + '؟')) return;
