@@ -418,28 +418,28 @@ html[dir="rtl"] .card__name{line-height:1.45;letter-spacing:0}
 .hero__media img{object-fit:contain;object-position:50% 50%}
 }
 :root{--ivory:#F3EEE2;--ivory-2:#EFE8DA;--ground:#EAE1D0;--charcoal:#2B2B2D;--olive:#343826;--champagne:#C9AE7C;--beige:#D9CDB4;--ink:#2B2B2D;--muted:#6A655C;--line:rgba(43,43,45,.14);--line-2:rgba(43,43,45,.08);--serif:'Cormorant Garamond','Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--pad:clamp(20px,5.5vw,88px);--max:1440px;--ease:cubic-bezier(.22,.61,.36,1);--head:66px}
-.hero{display:grid;grid-template-columns:minmax(0,47fr) minmax(0,53fr);min-height:clamp(470px,76svh,780px);background:var(--charcoal);border-bottom:1px solid var(--line-2);position:relative}
-.hero__frame{--m:clamp(16px,2.2vw,38px);position:relative;background:var(--ivory);overflow:hidden}
-.hero__frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%;display:block}
-.hero__type{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,5.4vw,84px) var(--pad);position:relative;z-index:2;align-items:flex-start;text-align:right;color:var(--ivory)}
-.hero__type .eyebrow{color:var(--champagne)}
-.hero__wordmark{display:flex;flex-direction:column;line-height:.92;font-weight:400;margin:clamp(10px,2vw,20px) 0 0}
-.hero__wordmark .main{font-family:var(--serif);font-weight:500;font-size:clamp(44px,5.6vw,88px);letter-spacing:.1em;text-indent:.1em}
-.hero__wordmark .sub{font-size:clamp(8px,1vw,10.5px);letter-spacing:.52em;font-weight:600;opacity:.8;margin-top:clamp(12px,1.6vw,20px);text-indent:.52em}
-.hero__line{font-family:var(--serif);font-size:clamp(19px,2.2vw,28px);line-height:1.32;max-width:24ch;color:rgba(243,238,226,.94);margin:clamp(18px,2.6vw,30px) 0 0}
-.hero__cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(20px,3vw,34px);justify-content:flex-start}
-.hero .btn{border-color:rgba(243,238,226,.62);color:var(--ivory)}
-.hero .btn:hover{background:var(--champagne);border-color:var(--champagne);color:#1A1917}
-.hero .link-more{color:var(--ivory);border-color:rgba(243,238,226,.55)}
-.hero .link-more:hover{color:var(--champagne);border-color:var(--champagne)}
-.hero__note{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,226,.85);margin-top:clamp(18px,3vw,32px);padding-top:0;line-height:2}
-@media(min-width:861px){html[dir="ltr"] .hero__type{text-align:left}}
+.hero{position:relative;background:var(--ivory-2);border-bottom:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;text-align:center;min-height:clamp(470px,74svh,740px);padding:clamp(56px,9vh,104px) var(--pad);overflow:hidden}
+.hero__rule{position:absolute;inset:clamp(14px,2vw,28px);border:1px solid rgba(43,43,45,.13);pointer-events:none}
+.hero__type{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);max-width:min(760px,100%)}
+.hero__mark{width:clamp(74px,8.4vw,118px);height:clamp(74px,8.4vw,118px);color:var(--charcoal);margin:0 0 clamp(18px,2.4vw,28px)}
+.hero__type .eyebrow{color:#8A6B3C}
+.hero__wordmark{display:flex;flex-direction:column;line-height:.92;font-weight:400;margin:clamp(12px,1.8vw,22px) 0 0}
+.hero__wordmark .main{font-family:var(--serif);font-weight:500;font-size:clamp(52px,8.6vw,120px);letter-spacing:.1em;text-indent:.1em;color:var(--charcoal)}
+.hero__wordmark .sub{font-size:clamp(8px,1vw,10.5px);letter-spacing:.52em;font-weight:600;opacity:.72;margin-top:clamp(12px,1.6vw,20px);text-indent:.52em}
+.hero__line{font-family:var(--serif);font-size:clamp(19px,2.2vw,28px);line-height:1.34;max-width:24ch;color:rgba(43,43,45,.82);margin:clamp(16px,2.2vw,26px) auto 0}
+.hero__cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(22px,3vw,36px);justify-content:center}
+.hero .btn{border-color:rgba(43,43,45,.46);color:var(--ink)}
+.hero .btn:hover{background:var(--charcoal);border-color:var(--charcoal);color:var(--ivory)}
+.hero .link-more{color:var(--ink);border-color:rgba(43,43,45,.32)}
+.hero .link-more:hover{color:#8A6B3C;border-color:#8A6B3C}
+.hero__note{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(43,43,45,.55);margin-top:clamp(20px,3vw,34px);padding-top:0;line-height:2}
 @media(max-width:860px){
-.hero{grid-template-columns:1fr;min-height:0}
-.hero__frame{order:-1;height:clamp(300px,52svh,440px);--m:12px}
-.hero__type{align-items:center;text-align:center;padding:34px var(--pad) 42px}
-.hero__line{margin:18px auto 0}
-.hero__cta{justify-content:center}
+.hero{min-height:clamp(430px,66svh,570px);padding:44px var(--pad) 40px}
+.hero__rule{inset:10px}
+.hero__mark{width:56px;height:56px;margin-bottom:14px}
+.hero__wordmark .main{font-size:clamp(46px,15vw,64px)}
+.hero__line{max-width:22ch}
+.hero__note{letter-spacing:.16em}
 }
 @media(min-width:1101px){
 .grid{grid-template-columns:repeat(4,1fr);gap:clamp(22px,2.4vw,44px) clamp(12px,1.5vw,24px);padding:0}
@@ -1452,7 +1452,9 @@ function ss(u){ return SRCSET[u] || ''; }
     const counts = c => P.filter(p => p.cat === c).length;
     return '' +
       '<section class="hero">' +
+      '<span class="hero__rule" aria-hidden="true"></span>' +
       '<div class="hero__type">' +
+      '<svg class="hero__mark" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square" aria-hidden="true"><path d="M 79.5 21.5 A 41 41 0 1 0 79.5 78.5"/><path d="M 70.9 29.8 A 29 29 0 1 0 70.9 70.2"/><line x1="73" y1="50" x2="46" y2="50"/></svg>' +
       '<span class="eyebrow">' + esc(nl.collectionEyebrow) + '</span>' +
       '<h1 class="hero__wordmark"><span class="main">GHAITH</span><span class="sub">BY A&amp;Y</span></h1>' +
       '<p class="hero__line">' + esc(nl.heroLine) + '</p>' +
@@ -1462,7 +1464,7 @@ function ss(u){ return SRCSET[u] || ''; }
       '</div>' +
       '<p class="hero__note">' + esc(nl.heroNote) + '</p>' +
       '</div>' +
-      '<div class="hero__frame"><img src="img/hero-c.jpg" alt="" width="900" height="1000" decoding="async" fetchpriority="high"></div>' +
+      
       '</section>' +
 
       '<section class="lookbook">' +
